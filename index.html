@@ -37,7 +37,7 @@
   main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 48px; }
   h1 { font-size: 28px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
   .sub { color: var(--muted); margin: 0 0 24px; max-width: 720px; }
-  .layout { display: grid; grid-template-columns: 1fr 280px; gap: 20px; }
+  .layout { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
   @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   #map svg { width: 100%; height: auto; display: block; }
@@ -68,6 +68,19 @@
     opacity: 0; transition: opacity 120ms;
   }
   #empty { color: var(--muted); padding: 40px 0; text-align: center; display: none; }
+  .country.selected { stroke: var(--accent); stroke-width: 1.6; }
+  #topList li { cursor: pointer; border-radius: 6px; }
+  #topList li:hover span, #topList li.selected span { color: var(--accent); }
+  .songs-card { margin-top: 20px; }
+  .songs-card h2 small { color: var(--muted); font-weight: 400; }
+  #songList li { padding: 5px 0; border-top: 1px solid var(--line); list-style: none; }
+  #songList li:first-child { border-top: 0; }
+  #songList { padding-left: 0; max-height: 420px; overflow-y: auto; }
+  #songList .rank { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; min-width: 34px; }
+  #songList a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  #songList a:hover { color: var(--accent); }
+  #songList .artist { color: var(--muted); font-size: 13px; padding-left: 34px; }
+  #songList .genres { color: var(--muted); font-size: 12px; padding-left: 34px; }
 </style>
 </head>
 <body>
@@ -96,6 +109,11 @@
       <h2>Highest electronic share</h2>
       <ol id="topList"></ol>
       <p class="note" id="globalNote"></p>
+      <div class="songs-card">
+        <h2 id="songTitle">Electronic songs</h2>
+        <ol id="songList"></ol>
+        <p class="note" id="songNote">Click a country to see its electronic songs.</p>
+      </div>
       <p class="note">Source: Apple Music "most played" chart feed. Genre tags are assigned by labels, so the counts reflect how songs are labeled.</p>
     </aside>
   </div>
@@ -119,6 +137,54 @@ const tooltip = d3.select("#tooltip");
 const fmtPct = d3.format(".0%");
 
 let byDate = new Map(), dates = [], color, countries;
+let selectedCC = null, currentDate = null;
+const tracksCache = new Map();   // date -> Promise of that day's song rows
+
+// Each day's songs live in data/tracks/YYYY-MM-DD.csv (written by fetch_charts.py).
+function loadTracks(date) {
+  if (!tracksCache.has(date)) {
+    tracksCache.set(date, d3.csv(`data/tracks/${date}.csv`).catch(() => []));
+  }
+  return tracksCache.get(date);
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function selectCountry(cc) {
+  selectedCC = cc;
+  const rows = byDate.get(currentDate) || [];
+  const isoSel = (rows.find(r => r.country_code === cc) || {}).iso_numeric;
+  countries.classed("selected", d => d.id === isoSel);
+  d3.select("#topList").selectAll("li").classed("selected", r => r.country_code === cc);
+  renderSongs();
+}
+
+async function renderSongs() {
+  const date = currentDate, cc = selectedCC;
+  const info = (byDate.get(date) || []).find(r => r.country_code === cc);
+  if (!info) {
+    d3.select("#songTitle").html("Electronic songs");
+    d3.select("#songList").html("");
+    d3.select("#songNote").text("Click a country to see its electronic songs.");
+    return;
+  }
+  d3.select("#songTitle").html(`Electronic songs <small>· ${esc(info.country)}</small>`);
+  const all = await loadTracks(date);
+  if (date !== currentDate || cc !== selectedCC) return;  // user moved on while loading
+  const songs = all
+    .filter(s => s.country_code === cc && String(s.is_electronic) === "1")
+    .sort((a, b) => +a.rank - +b.rank);
+  d3.select("#songList").selectAll("li").data(songs).join("li").html(s => {
+    const href = `https://music.apple.com/${cc}/search?term=${encodeURIComponent(s.title + " " + s.artist)}`;
+    return `<span class="rank">#${esc(s.rank)}</span><a href="${href}" target="_blank" rel="noopener">${esc(s.title)}</a>`
+      + `<div class="artist">${esc(s.artist)}</div>`
+      + `<div class="genres">${esc(s.genres.split("|").join(", "))}</div>`;
+  });
+  d3.select("#songNote").text(songs.length
+    ? `${songs.length} of ${info.total_tracks} songs in the top ${info.total_tracks} are tagged electronic.`
+    : all.length ? `No electronic songs in ${info.country}'s top ${info.total_tracks} this day.`
+                 : "Song list isn't available for this day.");
+}
 
 Promise.all([
   d3.json(WORLD_URL),
@@ -176,6 +242,7 @@ Promise.all([
 
 function render(i) {
   const date = dates[i];
+  currentDate = date;
   const rows = byDate.get(date) || [];
   const lookup = new Map(rows.map(r => [r.iso_numeric, r]));
   d3.select("#dateLabel").text(d3.utcFormat("%b %-d, %Y")(new Date(date + "T00:00:00Z")));
@@ -192,11 +259,17 @@ function render(i) {
           ? `<b>${r.country}</b><br>${fmtPct(r.electronic_share)} electronic<br><span style="color:var(--muted)">${r.electronic_tracks} of ${r.total_tracks} songs</span>`
           : `<b>${d.properties.name}</b><br><span style="color:var(--muted)">not tracked</span>`);
     })
-    .on("mouseleave", () => tooltip.style("opacity", 0));
+    .on("mouseleave", () => tooltip.style("opacity", 0))
+    .on("click", (event, d) => { const r = lookup.get(d.id); if (r) selectCountry(r.country_code); });
 
   const top = [...rows].sort((a, b) => b.electronic_share - a.electronic_share).slice(0, 10);
   d3.select("#topList").selectAll("li").data(top).join("li")
-    .html(r => `<div class="row"><span>${r.country}</span><b>${fmtPct(r.electronic_share)}</b></div>`);
+    .html(r => `<div class="row"><span>${r.country}</span><b>${fmtPct(r.electronic_share)}</b></div>`)
+    .on("click", (event, r) => selectCountry(r.country_code));
+
+  // Keep the chosen country across dates; default to the day's top country.
+  if (!selectedCC || !rows.some(r => r.country_code === selectedCC)) selectedCC = top[0]?.country_code ?? null;
+  selectCountry(selectedCC);
 
   const totalE = d3.sum(rows, r => r.electronic_tracks), totalT = d3.sum(rows, r => r.total_tracks);
   d3.select("#globalNote").text(`Across ${rows.length} countries: ${totalE} of ${totalT} charting songs (${fmtPct(totalE / totalT)}) are electronic.`);
