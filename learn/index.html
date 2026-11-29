@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a Beat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly studio teacher — plain words, one idea per step.
+   IDEA: a hardware drum machine on a desk: charcoal body, coloured pads, a lit step.
+   PICTURE: the 16-step grid itself, large, at the top of the page.
+   COLOUR and TYPE: off-white desk, charcoal machine, four pad colours (kick red, clap yellow, hat cyan, open hat violet); Archivo 800 + Archivo.
+   LAYOUT: title, machine full width, then the lesson column beside tempo/preset/save tools. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f2ef,#0e0f11);--ink:light-dark(#17181a,#eeeeec);--muted:light-dark(#62656b,#9a9da4);
+  --line:light-dark(#dcdad4,#2a2c31);--card:light-dark(#ffffff,#17191c);
+  --body:#1c1e22;--body2:#26292e;--off:#33373d;--offline:#41464e;--lcd:#9fe6b0;
+  --kick:#ff5a36;--clap:#ffd23f;--hat:#3ec1d3;--open:#b28dff;--accent:light-dark(#d9411e,#ff7a59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 56px}
+.kicker{font-size:14px;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+.intro{max-width:640px;margin:0 0 24px;color:var(--muted)}
+h2{font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* machine */
+.machine{background:var(--body);color:#eeeeec;border-radius:18px;padding:18px;box-shadow:0 1px 0 #ffffff14 inset,0 18px 40px -18px #000a}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.play{min-height:48px;min-width:112px;border:0;border-radius:12px;background:var(--kick);color:#1b0b05;font-weight:800;font-size:17px;padding:0 18px;display:inline-flex;align-items:center;gap:10px}
+.play svg{width:16px;height:16px}
+.lcd{background:#0c1a10;color:var(--lcd);border-radius:10px;padding:6px 14px;font-weight:700;font-variant-numeric:tabular-nums;min-height:48px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lcd b{font-size:24px}
+.tempo{flex:1 1 220px;display:flex;align-items:center;gap:10px}
+.tempo input{flex:1;accent-color:var(--kick);height:44px}
+.tool{min-height:44px;border:1px solid #ffffff26;background:var(--body2);border-radius:10px;padding:0 14px;color:#eeeeec;font-weight:600}
+.tool:hover{border-color:#ffffff66}
+.gridwrap{overflow-x:auto;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:142px repeat(16,minmax(34px,1fr));gap:6px;min-width:780px;align-items:center}
+.beatnum{font-size:13px;color:#9a9da4;text-align:center;font-variant-numeric:tabular-nums}
+.beatnum.down{color:#eeeeec;font-weight:700}
+.lab{display:flex;gap:6px;align-items:center;position:sticky;left:0;z-index:2;background:var(--body);box-shadow:6px 0 0 var(--body)}
+.lab .name{flex:1;min-height:44px;border:0;border-radius:10px;background:var(--body2);color:#eeeeec;font-weight:700;font-size:14px;text-align:left;padding:0 10px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.lab .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.lab .mute{width:34px;min-height:44px;border:0;border-radius:10px;background:var(--body2);color:#9a9da4;font-size:13px;font-weight:700}
+.lab .mute[aria-pressed=true]{background:#eeeeec;color:var(--body)}
+.step.on.row-muted{opacity:.35}
+.step{height:52px;border:0;border-radius:9px;background:var(--off);position:relative;transition:transform .08s}
+.step.q{background:var(--offline)}
+.step.on{background:var(--c);box-shadow:0 0 0 1px #0004 inset,0 -4px 0 #0003 inset}
+.step.hint:not(.on){box-shadow:0 0 0 2px var(--c) inset}
+.step.now{transform:translateY(-3px)}
+.step.now::after{content:"";position:absolute;left:30%;right:30%;bottom:-7px;height:3px;border-radius:2px;background:#eeeeec}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:#9a9da4}
+
+/* below */
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps button{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.steps button[aria-current=step]{border-color:var(--ink)}
+.steps .tick{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:11px}
+.steps .done .tick{background:#2a9d5c;border-color:#2a9d5c;color:#fff}
+.lesson p{margin:0 0 12px;max-width:62ch}
+.lesson .target{font-weight:700}
+.status{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.pill{border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;background:light-dark(#eceae4,#24262a)}
+.pill.ok{background:#2a9d5c;color:#fff}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 16px;font-weight:700}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side h3{font-size:16px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;padding:0 12px;font-size:14px;text-align:left;line-height:1.2}
+.chips button small{display:block;color:var(--muted);font-size:13px}
+.chips button:hover{border-color:var(--ink)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+#msg{min-height:22px}
+.how{margin-top:20px}
+.how dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0}
+.how dt{font-weight:700}.how dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+@media(max-width:600px){.machine{padding:12px;border-radius:14px}.lcd b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.step{transition:none}.step.now{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker"><a href="../" style="color:inherit">← Electronic Charts Map</a> · Part 1 · Make a track · Lesson 1: the beat</p>
+  <h1>Build a dance beat, one step at a time</h1>
+  <p class="intro">Each row is a drum. Each square is a sixteenth note, so 16 squares make one bar of four beats. Press Play, follow the lesson, and click squares to switch them on.</p>
+
+  <section class="machine" aria-label="Drum machine">
+    <div class="top">
+      <button class="play" id="play" aria-pressed="false"><svg viewBox="0 0 16 16" id="playIcon"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span>Play</span></button>
+      <div class="lcd" aria-live="off"><b id="bpmOut">124</b> BPM</div>
+      <label class="tempo"><span class="sr" style="color:#9a9da4;font-size:14px">Tempo</span><input id="bpm" type="range" min="80" max="180" value="124" aria-label="Tempo in beats per minute"></label>
+      <button class="tool" id="undo" disabled>Undo</button>
+      <button class="tool" id="clear">Clear</button>
+    </div>
+    <div class="gridwrap"><div class="grid" id="grid"></div></div>
+    <div class="legend"><span>Bright squares start each beat (1, 2, 3, 4).</span><span>Click a drum's name to hear it. M mutes the row.</span><span>Space bar plays and stops.</span></div>
+  </section>
+
+  <div class="cols">
+    <section class="card lesson" aria-labelledby="lessonTitle">
+      <ol class="steps" id="stepNav"></ol>
+      <h2 id="lessonTitle"></h2>
+      <div id="lessonBody"></div>
+      <div class="status">
+        <span class="pill" id="check" aria-live="polite"></span>
+        <button class="btn" id="showMe">Show me</button>
+        <button class="btn primary" id="next">Next step</button>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h3>Tempo by style</h3>
+      <div class="chips" id="tempos"></div>
+      <h3>Start from a pattern</h3>
+      <div class="chips" id="presets"></div>
+      <h3>Save your loop</h3>
+      <button class="btn primary" id="save">Download 4 bars as WAV</button>
+      <p class="note" id="msg" aria-live="polite">You'll load this file as Deck B in Part 2 and mix it.</p>
+    </aside>
+  </div>
+
+  <section class="card how">
+    <h2>Reading the grid</h2>
+    <dl>
+      <div><dt>Bar</dt><dd>One full row of 16 squares. Dance music is built in blocks of 4, 8, 16 and 32 bars.</dd></div>
+      <div><dt>Beat</dt><dd>Every 4 squares. Count "1, 2, 3, 4". The bright squares mark where each beat starts.</dd></div>
+      <div><dt>Offbeat</dt><dd>The square halfway between two beats, the "and" in "1 and 2 and". It's the third square of each group.</dd></div>
+      <div><dt>BPM</dt><dd>Beats per minute. At 124 BPM, each beat lasts just under half a second.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script>
+{
+const ROWS = [
+  {id:"kick", name:"Kick", c:"var(--kick)"},
+  {id:"clap", name:"Clap", c:"var(--clap)"},
+  {id:"hat",  name:"Hi-hat", c:"var(--hat)"},
+  {id:"open", name:"Open hat", c:"var(--open)"}
+];
+const PRESETS = [
+  {name:"House", sub:"Four on the floor", bpm:124, p:{kick:[0,4,8,12], clap:[4,12], hat:[2,6,10,14], open:[]}},
+  {name:"Techno", sub:"Driving 16ths", bpm:132, p:{kick:[0,4,8,12], clap:[4,12], hat:[0,1,3,4,5,7,8,9,11,12,13,15], open:[2,6,10,14]}},
+  {name:"Breakbeat", sub:"Broken kick", bpm:130, p:{kick:[0,6,10], clap:[4,12], hat:[0,2,4,6,8,10,12,14], open:[]}},
+  {name:"2-step", sub:"UK garage swing", bpm:132, p:{kick:[0,10], clap:[4,12], hat:[2,6,10,14,15], open:[7]}}
+];
+const TEMPOS = [["Deep house",120],["House",124],["Techno",132],["Drum & bass",172]];
+const LESSONS = [
+  {title:"Put a kick on every beat", row:"kick", target:[0,4,8,12],
+   body:`<p>Dance music is built on the kick drum. Put one at the start of every beat: <span class="target">squares 1, 5, 9 and 13</span>, the bright ones in the red row.</p><p>This is called <b>four on the floor</b>. It's the steady pulse dancers move to, and the thing DJs line up when they beatmatch in Part 2.</p>`},
+  {title:"Add a clap on beats 2 and 4", row:"clap", target:[4,12],
+   body:`<p>Now add a clap on the second and fourth beats: <span class="target">squares 5 and 13</span> in the yellow row.</p><p>This is the <b>backbeat</b>. The kick says "1, 2, 3, 4" and the clap answers on 2 and 4, which gives the loop its push and pull.</p>`},
+  {title:"Put hi-hats on the offbeats", row:"hat", target:[2,6,10,14],
+   body:`<p>Fill in the gaps between kicks with a closed hi-hat on each offbeat: <span class="target">squares 3, 7, 11 and 15</span> in the cyan row.</p><p>That "boom-tss, boom-tss" is the bounce of house music. Count it out loud: "1 <i>and</i> 2 <i>and</i>". The hat lands on every "and".</p>`},
+  {title:"Make it yours", row:null, target:null,
+   body:`<p>You have a working house beat. Now experiment:</p><p>• Try hats on all 16 squares for a techno drive, or switch on an open hat on one offbeat for lift.<br>• Move a kick off the beat (try squares 1, 7 and 11) to hear a breakbeat.<br>• Change the tempo: house sits around 120–126 BPM, techno 128–140, drum &amp; bass around 170.</p><p>When you like it, download your loop. It becomes Deck B in Part 2.</p>`}
+];
+
+const STORE = "beatmaker-v1";
+let pattern = blank(), muted = {}, lesson = 0, done = new Set(), history = [];
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.pattern) { pattern = s.pattern; lesson = s.lesson || 0; done = new Set(s.done || []); document.getElementById("bpm").value = s.bpm || 124; } } catch (e) {}
+
+function blank(){ const p = {}; ROWS.forEach(r => p[r.id] = Array(16).fill(false)); return p; }
+function persist(){ try { localStorage.setItem(STORE, JSON.stringify({pattern, lesson, done:[...done], bpm:+bpmEl.value})); } catch (e) {} }
+function snapshot(){ history.push(JSON.stringify(pattern)); if (history.length > 50) history.shift(); undoEl.disabled = false; }
+
+const gridEl = document.getElementById("grid"), bpmEl = document.getElementById("bpm"), undoEl = document.getElementById("undo");
+
+/* ---------- grid ---------- */
+function buildGrid(){
+  let h = `<div></div>`;
+  for (let i = 0; i < 16; i++) h += `<div class="beatnum ${i%4===0?"down":""}">${i%4===0 ? (i/4+1) : i%4===2 ? "&amp;" : "·"}</div>`;
+  ROWS.forEach(r => {
+    h += `<div class="lab" style="--c:${r.c}"><button class="name" data-hear="${r.id}"><span class="dot"></span>${r.name}</button><button class="mute" data-mute="${r.id}" aria-pressed="false" aria-label="Mute ${r.name}">M</button></div>`;
+    for (let i = 0; i < 16; i++) h += `<button class="step ${i%4===0?"q":""}" style="--c:${r.c}" data-row="${r.id}" data-i="${i}" aria-label="${r.name}, square ${i+1}" aria-pressed="false"></button>`;
+  });
+  gridEl.innerHTML = h;
+}
+function paint(){
+  const L = LESSONS[lesson];
+  gridEl.querySelectorAll(".step").forEach(b => {
+    const on = pattern[b.dataset.row][+b.dataset.i];
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    b.classList.toggle("hint", !!(L.row === b.dataset.row && L.target.includes(+b.dataset.i)));
+  });
+  ROWS.forEach(r => gridEl.querySelectorAll(`[data-row="${r.id}"]`).forEach(b => b.classList.toggle("row-muted", !!muted[r.id])));
+  checkLesson(); persist();
+}
+gridEl.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  await ensureAudio();
+  if (b.dataset.row) {
+    snapshot();
+    const r = b.dataset.row, i = +b.dataset.i;
+    pattern[r][i] = !pattern[r][i];
+    if (pattern[r][i] && !playing) hit(kit, r, Tone.now());
+    paint();
+  } else if (b.dataset.hear) hit(kit, b.dataset.hear, Tone.now());
+  else if (b.dataset.mute) { const r = b.dataset.mute; muted[r] = !muted[r]; b.setAttribute("aria-pressed", muted[r]); gridEl.querySelectorAll(`[data-row="${r}"]`).forEach(s => s.classList.toggle("row-muted", muted[r])); }
+});
+
+/* ---------- sound ---------- */
+let kit = null, seq = null, playing = false, audioReady = false;
+function buildKit(dest){
+  const out = new Tone.Limiter(-1).connect(dest);
+  const kick = new Tone.MembraneSynth({pitchDecay:0.045, octaves:7, envelope:{attack:0.001, decay:0.42, sustain:0, release:0.1}}).connect(out);
+  const clapF = new Tone.Filter(1400, "bandpass").connect(out);
+  const clap = new Tone.NoiseSynth({noise:{type:"white"}, envelope:{attack:0.001, decay:0.18, sustain:0}, volume:-4}).connect(clapF);
+  const hatF = new Tone.Filter(7500, "highpass").connect(out);
+  const hat = new Tone.NoiseSynth({noise:{type:"white"}, envelope:{attack:0.001, decay:0.045, sustain:0}, volume:-12}).connect(hatF);
+  const openF = new Tone.Filter(6000, "highpass").connect(out);
+  const open = new Tone.NoiseSynth({noise:{type:"white"}, envelope:{attack:0.002, decay:0.32, sustain:0}, volume:-14}).connect(openF);
+  return {kick, clap, hat, open};
+}
+function hit(k, row, t){
+  if (row === "kick") k.kick.triggerAttackRelease("C1", "8n", t);
+  else k[row].triggerAttackRelease("16n", t);
+}
+function stepFn(k, t, i, live){
+  ROWS.forEach(r => { if (pattern[r.id][i] && !(live && muted[r.id])) hit(k, r.id, t); });
+}
+async function ensureAudio(){
+  if (audioReady) return;
+  await Tone.start();
+  kit = buildKit(Tone.getDestination());
+  Tone.Transport.bpm.value = +bpmEl.value;
+  seq = new Tone.Sequence((t, i) => { stepFn(kit, t, i, true); Tone.Draw.schedule(() => showNow(i), t); }, [...Array(16).keys()], "16n").start(0);
+  audioReady = true;
+}
+function showNow(i){
+  gridEl.querySelectorAll(".step.now").forEach(b => b.classList.remove("now"));
+  if (i >= 0) gridEl.querySelectorAll(`.step[data-i="${i}"]`).forEach(b => b.classList.add("now"));
+}
+const playEl = document.getElementById("play");
+async function toggle(){
+  await ensureAudio();
+  playing = !playing;
+  if (playing) Tone.Transport.start("+0.05"); else { Tone.Transport.stop(); showNow(-1); setTimeout(() => showNow(-1), 150); }
+  playEl.setAttribute("aria-pressed", playing);
+  playEl.querySelector("span").textContent = playing ? "Stop" : "Play";
+  document.getElementById("playIcon").innerHTML = playing ? `<rect x="2" y="2" width="12" height="12" rx="1.5" fill="currentColor"/>` : `<path d="M3 1.5v13l11-6.5z" fill="currentColor"/>`;
+}
+playEl.addEventListener("click", toggle);
+document.addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|BUTTON/.test(e.target.tagName)) { e.preventDefault(); toggle(); } });
+function setBpm(v){ bpmEl.value = v; document.getElementById("bpmOut").textContent = v; if (audioReady) Tone.Transport.bpm.rampTo(+v, 0.1); persist(); }
+bpmEl.addEventListener("input", () => setBpm(bpmEl.value));
+undoEl.addEventListener("click", () => { if (!history.length) return; pattern = JSON.parse(history.pop()); undoEl.disabled = !history.length; paint(); });
+document.getElementById("clear").addEventListener("click", () => { snapshot(); pattern = blank(); paint(); });
+
+/* ---------- lessons ---------- */
+const navEl = document.getElementById("stepNav"), checkEl = document.getElementById("check");
+function rowMatches(L){ return pattern[L.row].every((on, i) => on === L.target.includes(i)); }
+function renderLesson(){
+  const L = LESSONS[lesson];
+  navEl.innerHTML = LESSONS.map((l, i) => `<li class="${done.has(i)?"done":""}"><button data-l="${i}" ${i===lesson?'aria-current="step"':""}><span class="tick">${done.has(i)?"✓":i+1}</span>${["Kick","Clap","Hi-hats","Your turn"][i]}</button></li>`).join("");
+  document.getElementById("lessonTitle").textContent = `Step ${lesson+1}: ${L.title}`;
+  document.getElementById("lessonBody").innerHTML = L.body;
+  document.getElementById("showMe").hidden = !L.row;
+  document.getElementById("next").hidden = lesson === LESSONS.length - 1;
+  paint();
+}
+function checkLesson(){
+  const L = LESSONS[lesson];
+  if (!L.row) { checkEl.textContent = "Free play"; checkEl.className = "pill"; return; }
+  const ok = rowMatches(L);
+  if (ok && !done.has(lesson)) { done.add(lesson); navEl.querySelectorAll("li")[lesson]?.classList.add("done"); const t = navEl.querySelectorAll(".tick")[lesson]; if (t) t.textContent = "✓"; }
+  checkEl.textContent = ok ? "Nailed it" : `${pattern[L.row].filter(Boolean).length ? "Not quite yet" : "Your move"}`;
+  checkEl.className = "pill" + (ok ? " ok" : "");
+}
+navEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { lesson = +b.dataset.l; renderLesson(); } });
+document.getElementById("next").addEventListener("click", () => { lesson = Math.min(lesson + 1, LESSONS.length - 1); renderLesson(); });
+document.getElementById("showMe").addEventListener("click", () => { const L = LESSONS[lesson]; snapshot(); pattern[L.row] = Array.from({length:16}, (_, i) => L.target.includes(i)); paint(); });
+
+/* ---------- presets & tempos ---------- */
+document.getElementById("presets").innerHTML = PRESETS.map((p, i) => `<button data-p="${i}">${p.name}<small>${p.sub} · ${p.bpm} BPM</small></button>`).join("");
+document.getElementById("tempos").innerHTML = TEMPOS.map(([n, b]) => `<button data-b="${b}">${n}<small>${b} BPM</small></button>`).join("");
+document.getElementById("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = PRESETS[+b.dataset.p]; snapshot(); ROWS.forEach(r => pattern[r.id] = Array.from({length:16}, (_, i) => p.p[r.id].includes(i))); setBpm(p.bpm); lesson = LESSONS.length - 1; renderLesson(); });
+document.getElementById("tempos").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBpm(b.dataset.b); });
+
+/* ---------- export: render 4 bars offline -> WAV ---------- */
+function toWav(ab){
+  const ch = ab.numberOfChannels, len = ab.length, sr = ab.sampleRate, bytes = 44 + len * ch * 2;
+  const v = new DataView(new ArrayBuffer(bytes)); let o = 0;
+  const s = t => { for (const c of t) v.setUint8(o++, c.charCodeAt(0)); }, u32 = n => { v.setUint32(o, n, true); o += 4; }, u16 = n => { v.setUint16(o, n, true); o += 2; };
+  s("RIFF"); u32(bytes - 8); s("WAVE"); s("fmt "); u32(16); u16(1); u16(ch); u32(sr); u32(sr * ch * 2); u16(ch * 2); u16(16); s("data"); u32(len * ch * 2);
+  const data = [...Array(ch).keys()].map(c => ab.getChannelData(c));
+  for (let i = 0; i < len; i++) for (let c = 0; c < ch; c++) { const x = Math.max(-1, Math.min(1, data[c][i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true); o += 2; }
+  return new Uint8Array(v.buffer);
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(d){ let c = 0xffffffff; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zipOne(name, data){ // single stored (uncompressed) file
+  const n = new TextEncoder().encode(name), crc = crc32(data), sz = data.length;
+  const lh = new DataView(new ArrayBuffer(30)); [[0,0x04034b50,4],[4,20,2],[8,0,2],[14,crc,4],[18,sz,4],[22,sz,4],[26,n.length,2]].forEach(([p,x,w]) => w === 4 ? lh.setUint32(p, x, true) : lh.setUint16(p, x, true));
+  const ch = new DataView(new ArrayBuffer(46)); [[0,0x02014b50,4],[4,20,2],[6,20,2],[16,crc,4],[20,sz,4],[24,sz,4],[28,n.length,2]].forEach(([p,x,w]) => w === 4 ? ch.setUint32(p, x, true) : ch.setUint16(p, x, true));
+  const end = new DataView(new ArrayBuffer(22)); const cdOff = 30 + n.length + sz;
+  [[0,0x06054b50,4],[8,1,2],[10,1,2],[12,46 + n.length,4],[16,cdOff,4]].forEach(([p,x,w]) => w === 4 ? end.setUint32(p, x, true) : end.setUint16(p, x, true));
+  return new Blob([lh, n, data, ch, n, end], {type:"application/zip"});
+}
+const msgEl = document.getElementById("msg");
+const dlReady = (window.claude && claude.use) ? claude.use("downloads").catch(() => null) : Promise.resolve(null);
+document.getElementById("save").addEventListener("click", async () => {
+  if (!ROWS.some(r => pattern[r.id].some(Boolean))) { msgEl.textContent = "Switch on a few squares first. There's nothing to save yet."; return; }
+  msgEl.textContent = "Rendering 4 bars…";
+  const bpm = +bpmEl.value, secs = 16 * 60 / bpm;
+  try {
+    const buf = await Tone.Offline(({transport}) => {
+      const k = buildKit(Tone.getDestination());
+      transport.bpm.value = bpm;
+      new Tone.Sequence((t, i) => stepFn(k, t, i, true), [...Array(16).keys()], "16n").start(0);
+      transport.start(0);
+    }, secs, 2, 44100);
+    const wav = toWav(buf.get()), name = `my-beat-${bpm}bpm.wav`;
+    const dl = await dlReady;
+    if (dl) {
+      await dl.save({filename: name.replace(".wav", ".zip"), data: zipOne(name, wav)});
+      msgEl.textContent = `Saved as a .zip with ${name} inside. Unzip it to get your loop.`;
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([wav], {type:"audio/wav"})); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      msgEl.textContent = `Downloaded ${name}: 4 bars at ${bpm} BPM.`;
+    }
+  } catch (e) {
+    msgEl.textContent = e && e.code === "declined" ? "Download cancelled." : "Couldn't save the loop here. Try opening the page in a browser on a computer.";
+  }
+});
+
+buildGrid();
+document.getElementById("bpmOut").textContent = bpmEl.value;
+renderLesson();
+}
+</script>
+</body>
+</html>
