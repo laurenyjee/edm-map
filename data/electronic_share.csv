@@ -4,17 +4,17 @@ date,country_code,country,iso_numeric,total_tracks,electronic_tracks,electronic_
 2026-11-29,mx,Mexico,484,100,2,0.02
 2026-11-29,br,Brazil,076,100,1,0.01
 2026-11-29,ar,Argentina,032,100,0,0.0
-2026-11-29,cl,Chile,152,100,2,0.02
+2026-11-29,cl,Chile,152,100,3,0.03
 2026-11-29,co,Colombia,170,100,0,0.0
 2026-11-29,pe,Peru,604,100,0,0.0
 2026-11-29,gb,United Kingdom,826,100,3,0.03
 2026-11-29,ie,Ireland,372,100,1,0.01
 2026-11-29,fr,France,250,100,1,0.01
 2026-11-29,de,Germany,276,100,3,0.03
-2026-11-29,nl,Netherlands,528,100,2,0.02
+2026-11-29,nl,Netherlands,528,100,3,0.03
 2026-11-29,be,Belgium,056,100,2,0.02
 2026-11-29,es,Spain,724,100,0,0.0
-2026-11-29,pt,Portugal,620,100,0,0.0
+2026-11-29,pt,Portugal,620,100,2,0.02
 2026-11-29,it,Italy,380,100,2,0.02
 2026-11-29,ch,Switzerland,756,100,5,0.05
 2026-11-29,at,Austria,040,100,3,0.03
@@ -37,10 +37,10 @@ date,country_code,country,iso_numeric,total_tracks,electronic_tracks,electronic_
 2026-11-29,ng,Nigeria,566,100,1,0.01
 2026-11-29,ke,Kenya,404,100,7,0.07
 2026-11-29,in,India,356,100,0,0.0
-2026-11-29,cn,China,156,100,0,0.0
-2026-11-29,jp,Japan,392,100,0,0.0
-2026-11-29,kr,South Korea,410,100,0,0.0
-2026-11-29,tw,Taiwan,158,100,0,0.0
+2026-11-29,cn,China,156,100,3,0.03
+2026-11-29,jp,Japan,392,100,2,0.02
+2026-11-29,kr,South Korea,410,100,3,0.03
+2026-11-29,tw,Taiwan,158,100,2,0.02
 2026-11-29,th,Thailand,764,100,1,0.01
 2026-11-29,vn,Vietnam,704,100,1,0.01
 2026-11-29,ph,Philippines,608,100,2,0.02

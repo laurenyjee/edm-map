@@ -542,7 +542,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,cl,41,Daytona,Cris MJ,Música|Música latina,0
 2026-11-29,cl,42,Las mas bonitas son p#tas,Anuel AA,Música|Música latina,0
 2026-11-29,cl,43,EXCESOS,Fuerza Regida,Música|Música latina,0
-2026-11-29,cl,44,LA PLAYA (feat. Flackoloyal),"Benja Valencia, Katteyes, SINAKA & Swift 047",Pop|Música|Electrónica,0
+2026-11-29,cl,44,LA PLAYA (feat. Flackoloyal),"Benja Valencia, Katteyes, SINAKA & Swift 047",Pop|Música|Electrónica,1
 2026-11-29,cl,45,ME JALO,Fuerza Regida & Grupo Frontera,Música|Música latina,0
 2026-11-29,cl,46,Me Porto Bonito,Bad Bunny & Chencho Corleone,Música latina|Música,0
 2026-11-29,cl,47,Marlboro Rojo,Fuerza Regida,Música|Música latina,0
@@ -1208,7 +1208,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,nl,7,All I Want for Christmas Is You,Mariah Carey,Muziek|Feestdagen,0
 2026-11-29,nl,8,Snowman,Sia,Feestdagen|Muziek,0
 2026-11-29,nl,9,Go Easy,Dua Lipa,Pop|Muziek,0
-2026-11-29,nl,10,Spijt Komt Later,Isabèl Usher & Kraantje Pappie,Pop|Muziek|Elektronisch,0
+2026-11-29,nl,10,Spijt Komt Later,Isabèl Usher & Kraantje Pappie,Pop|Muziek|Elektronisch,1
 2026-11-29,nl,11,Mijn Mo (feat. Henkie T),Kevin,Muziek|Hiphop/Rap,0
 2026-11-29,nl,12,Underneath the Tree,Kelly Clarkson,Feestdagen|Muziek,0
 2026-11-29,nl,13,Driving Home for Christmas,Chris Rea,Pop|Muziek,0
@@ -1545,7 +1545,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,pt,44,Babydoll,Jamie Miller & Antonio Cipriano,Pop|Música,0
 2026-11-29,pt,45,C'est La Vie (feat. Plutónio),Richie Campbell,Pop|Música,0
 2026-11-29,pt,46,Burn This Shit Down (from GTAVI: The Album),Travis Scott,Hip-Hop/Rap|Música,0
-2026-11-29,pt,47,Movin' To The Sun,"HUGEL, Imael Angel & Ultra Naté",Eletrónica|Música|Dança,0
+2026-11-29,pt,47,Movin' To The Sun,"HUGEL, Imael Angel & Ultra Naté",Eletrónica|Música|Dança,1
 2026-11-29,pt,48,the cure,Olivia Rodrigo,Pop|Música,0
 2026-11-29,pt,49,Great Expectation,SIENNA SPIRO,Pop|Música,0
 2026-11-29,pt,50,Shotta's.,Season 25,R&B/soul|Música,0
@@ -1589,7 +1589,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,pt,88,Call Out My Name,The Weeknd,R&B/soul|Música,0
 2026-11-29,pt,89,WILDFLOWER,Billie Eilish,Alternativa|Música,0
 2026-11-29,pt,90,VÍCIOS,Chico da Tina,Pop|Música,0
-2026-11-29,pt,91,Rise Slow,Kimo Sounds,Eletrónica|Música|Dança,0
+2026-11-29,pt,91,Rise Slow,Kimo Sounds,Eletrónica|Música|Dança,1
 2026-11-29,pt,92,Coming Up Roses,Harry Styles,Pop|Música,0
 2026-11-29,pt,93,Even,"Richie Campbell, Van Zee & FRANKIEONTHEGUITAR",Pop|Música,0
 2026-11-29,pt,94,Pôr do Sol,Vizinhos,Pop|Música,0
@@ -3809,7 +3809,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,cn,8,NEON,A2O & A2O LITE,K-Pop|音乐|国际流行,0
 2026-11-29,cn,9,明明就,周杰伦,音乐|国际流行,0
 2026-11-29,cn,10,花海,周杰伦,音乐|国际流行,0
-2026-11-29,cn,11,Love Options,BESTie,K-Pop|音乐|国际流行|舞曲,0
+2026-11-29,cn,11,Love Options,BESTie,K-Pop|音乐|国际流行|舞曲,1
 2026-11-29,cn,12,开始懂了,孙燕姿,音乐|国际流行,0
 2026-11-29,cn,13,一路向北 (Bonus Track),周杰伦,音乐|国际流行,0
 2026-11-29,cn,14,等你下课 (with 杨瑞代),周杰伦,音乐|国际流行,0
@@ -3823,7 +3823,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,cn,22,特别的人,方大同,音乐|国际流行,0
 2026-11-29,cn,23,玻璃,Gareth.T,音乐|国际流行,0
 2026-11-29,cn,24,爱情转移,陈奕迅,音乐|国际流行,0
-2026-11-29,cn,25,DEPENDS,XG,国际流行|音乐|舞曲,0
+2026-11-29,cn,25,DEPENDS,XG,国际流行|音乐|舞曲,1
 2026-11-29,cn,26,爱我还是他,陶喆,音乐|国际流行,0
 2026-11-29,cn,27,告白气球,周杰伦,音乐|国际流行,0
 2026-11-29,cn,28,多远都要在一起,邓紫棋,音乐|国际流行,0
@@ -3884,7 +3884,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,cn,83,Die For You,The Weeknd,R&B/灵魂乐|音乐,0
 2026-11-29,cn,84,After Hours,The Weeknd,R&B/灵魂乐|音乐,0
 2026-11-29,cn,85,演员,薛之谦,音乐|国际流行,0
-2026-11-29,cn,86,Beauty and a Beat (feat. Nicki Minaj),Justin Bieber,国际流行|音乐|摇滚|舞曲,0
+2026-11-29,cn,86,Beauty and a Beat (feat. Nicki Minaj),Justin Bieber,国际流行|音乐|摇滚|舞曲,1
 2026-11-29,cn,87,大城小爱,王力宏,音乐|国际流行,0
 2026-11-29,cn,88,美人鱼,林俊杰,音乐|国际流行,0
 2026-11-29,cn,89,红豆,王菲,音乐|国际流行,0
@@ -3938,7 +3938,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,jp,37,見知らぬ糸,スピッツ,ロック|ミュージック,0
 2026-11-29,jp,38,ケセラセラ,Mrs. GREEN APPLE,ロック|ミュージック,0
 2026-11-29,jp,39,Slidin,HANA,J-Pop|ミュージック,0
-2026-11-29,jp,40,Love Options,BESTie,K-Pop|ミュージック|ポップ|ダンス,0
+2026-11-29,jp,40,Love Options,BESTie,K-Pop|ミュージック|ポップ|ダンス,1
 2026-11-29,jp,41,僕のこと,Mrs. GREEN APPLE,ロック|ミュージック,0
 2026-11-29,jp,42,ROSE,HANA,J-Pop|ミュージック,0
 2026-11-29,jp,43,きらり,藤井 風,J-Pop|ミュージック,0
@@ -3950,7 +3950,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,jp,49,シンデレラ,Mrs. GREEN APPLE,ロック|ミュージック,0
 2026-11-29,jp,50,I Got Your Back,ILLIT & HANA,K-Pop|ミュージック|ポップ,0
 2026-11-29,jp,51,First Love (Remastered 2014),宇多田ヒカル,J-Pop|ミュージック,0
-2026-11-29,jp,52,DEPENDS,XG,ポップ|ミュージック|ダンス,0
+2026-11-29,jp,52,DEPENDS,XG,ポップ|ミュージック|ダンス,1
 2026-11-29,jp,53,わたがし,back number,J-Pop|ミュージック,0
 2026-11-29,jp,54,夜の踊り子,サカナクション,ロック|ミュージック,0
 2026-11-29,jp,55,時空超えてユニバース,M!LK,J-Pop|ミュージック,0
@@ -4002,7 +4002,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,kr,1,체포하겠어,아일릿,K-Pop|음악|팝,0
 2026-11-29,kr,2,NEON,A2O & A2O LITE,K-Pop|음악|팝,0
 2026-11-29,kr,3,With,리센느,K-Pop|음악|팝,0
-2026-11-29,kr,4,Love Options,베스티,K-Pop|음악|팝|댄스,0
+2026-11-29,kr,4,Love Options,베스티,K-Pop|음악|팝|댄스,1
 2026-11-29,kr,5,꿈꾸던 어른이 되었나요?,머무르,록|음악|팝|K-Pop,0
 2026-11-29,kr,6,삐그덕 (feat. 아이유),Crush,R&B/소울|음악|팝|K-Pop,0
 2026-11-29,kr,7,백화요란 (Inside Out),리센느,K-Pop|음악|팝,0
@@ -4022,7 +4022,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,kr,21,BAD,에이티즈,K-Pop|음악|팝,0
 2026-11-29,kr,22,Lemon Tang,Hearts2Hearts,K-Pop|음악|팝,0
 2026-11-29,kr,23,Magnetic,아일릿,K-Pop|음악|팝,0
-2026-11-29,kr,24,첫 눈,EXO,홀리데이|음악|록|댄스|월드 뮤직|팝,0
+2026-11-29,kr,24,첫 눈,EXO,홀리데이|음악|록|댄스|월드 뮤직|팝,1
 2026-11-29,kr,25,거리에서,성시경,K-Pop|음악|팝,0
 2026-11-29,kr,26,외사랑 (feat. 최유리),진영,K-Pop|음악|팝,0
 2026-11-29,kr,27,Deja Vu,리센느,K-Pop|음악|팝,0
@@ -4030,7 +4030,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,kr,29,노스탈지아,BIG Naughty,K-Pop|음악|팝|힙합/랩,0
 2026-11-29,kr,30,영원은 그렇듯,리도어,음악|팝,0
 2026-11-29,kr,31,한시 오분 (1:05),검정치마,음악|얼터너티브|팝|K-Pop,0
-2026-11-29,kr,32,CRASH,ALLDAY PROJECT,댄스|음악|일렉트로닉,0
+2026-11-29,kr,32,CRASH,ALLDAY PROJECT,댄스|음악|일렉트로닉,1
 2026-11-29,kr,33,눈이 오잖아(feat. 헤이즈),이무진,K-Pop|음악|팝,0
 2026-11-29,kr,34,LEMONADE,aespa,K-Pop|음악|팝,0
 2026-11-29,kr,35,Last Christmas (Single Version),Wham!,홀리데이|음악|팝|얼터너티브,0
@@ -4099,7 +4099,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,kr,98,I Want You,엔하이픈,K-Pop|음악|팝,0
 2026-11-29,kr,99,GRLS,튜이드,K-Pop|음악|팝,0
 2026-11-29,kr,100,시차 (feat. 로꼬 & 그레이),우원재,K-Pop|음악|팝,0
-2026-11-29,tw,1,Love Options,BESTie,韓國流行樂|音樂|流行樂|舞曲,0
+2026-11-29,tw,1,Love Options,BESTie,韓國流行樂|音樂|流行樂|舞曲,1
 2026-11-29,tw,2,NEON,A2O & A2O LITE,韓國流行樂|音樂|流行樂,0
 2026-11-29,tw,3,甲乙丙丁Strangers,李佳薇,華語流行樂|音樂|流行樂,0
 2026-11-29,tw,4,SWIM,防彈少年團,流行樂|音樂|韓國流行樂,0
@@ -4171,7 +4171,7 @@ date,country_code,rank,title,artist,genres,is_electronic
 2026-11-29,tw,70,REDRED,CORTIS,韓國流行樂|音樂|流行樂,0
 2026-11-29,tw,71,MIC Drop,防彈少年團,韓國流行樂|音樂|流行樂,0
 2026-11-29,tw,72,Into the Sun,防彈少年團,流行樂|音樂|韓國流行樂,0
-2026-11-29,tw,73,Beauty and a Beat (feat. Nicki Minaj),Justin Bieber,流行樂|音樂|搖滾|舞曲,0
+2026-11-29,tw,73,Beauty and a Beat (feat. Nicki Minaj),Justin Bieber,流行樂|音樂|搖滾|舞曲,1
 2026-11-29,tw,74,十年,陳奕迅,華語流行樂|音樂|流行樂,0
 2026-11-29,tw,75,離開我的依賴,王艷薇,華語流行樂|音樂|流行樂,0
 2026-11-29,tw,76,BiiiG,BIGBANG,韓國流行樂|音樂|流行樂,0
