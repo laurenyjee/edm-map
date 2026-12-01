@@ -227,7 +227,7 @@ Promise.all([
   let timer = null;
   document.getElementById("play").addEventListener("click", e => {
     if (timer) { clearInterval(timer); timer = null; e.target.textContent = "Play"; return; }
-    if (+slider.value >= dates.length - 1) slider.value = 0;
+    if (+slider.value >= dates.length - 1) { slider.value = 0; render(0); }
     e.target.textContent = "Pause";
     timer = setInterval(() => {
       const next = +slider.value + 1;
