@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festivals vs. the AutoMix era</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1a1a1a; --muted: #6b6b6b; --line: #e3e3df; --grid: #ecece8;
+    --accent: #5b3cc4;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --mark: #6a4ce2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121214; --panel: #1b1b1f; --ink: #f1f1f1; --muted: #a0a0a8; --line: #2c2c33; --grid: #25252b;
+      --accent: #a68cff; --s1: #338ced; --s2: #e76624; --s3: #00a888; --mark: #9887ef;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121214; --panel: #1b1b1f; --ink: #f1f1f1; --muted: #a0a0a8; --line: #2c2c33; --grid: #25252b;
+    --accent: #a68cff; --s1: #338ced; --s2: #e76624; --s3: #00a888; --mark: #9887ef;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 56px; }
+  a { color: var(--accent); }
+  .kicker { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .kicker a { color: inherit; }
+  h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
+  h2 { font-size: 16px; margin: 0 0 2px; }
+  .cap { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .seg button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--ink); padding: 8px 16px; cursor: pointer; min-height: 40px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .why { color: var(--muted); font-size: 14px; flex: 1 1 320px; margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile .k { font-size: 13px; color: var(--muted); }
+  .tile .v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; margin: 2px 0; }
+  .tile .d { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .wide { margin-bottom: 16px; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart text { font-family: inherit; fill: var(--muted); font-size: 11px; }
+  .chart .gl { stroke: var(--grid); stroke-width: 1; }
+  .chart .base { stroke: var(--line); stroke-width: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink); margin: 0 0 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .legend i.dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend i.dash { background: repeating-linear-gradient(90deg, var(--mark) 0 4px, transparent 4px 7px) !important; height: 2px; }
+  #tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.14); opacity: 0; transition: opacity 100ms; max-width: 280px; z-index: 10; }
+  #tip b { font-variant-numeric: tabular-nums; }
+  #tip .src { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; border-top: 0; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tablewrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+  .btn { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .notes li { margin: 4px 0; color: var(--muted); font-size: 14px; }
+  .notes li b { color: var(--ink); }
+  .srcs { font-size: 13px; columns: 2 320px; padding-left: 18px; }
+  .srcs li { break-inside: avoid; margin-bottom: 4px; }
+  .flag { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker"><a href="../">← Electronic Charts Map</a> · <a href="../learn/">Make a beat</a> · Festivals</p>
+  <h1>Is live the last thing you can't automate?</h1>
+  <p class="sub">An annual dataset on festival attendance, ticket prices, host-city tourism and music-industry revenue, set against the arrival of AI mixing and generation tools. The question: as software learns to DJ, does demand shift to the in-person event?</p>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Case study">
+      <button data-case="edc" aria-pressed="true">EDC Las Vegas</button>
+      <button data-case="coachella" aria-pressed="false">Coachella</button>
+    </div>
+    <p class="why" id="why"></p>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card wide chart">
+    <h2>Live demand vs. the automation timeline</h2>
+    <p class="cap" id="idxCap">Each series indexed to 2019 = 100, so different units share one scale. Dashed lines mark automation milestones.</p>
+    <div class="legend" id="idxLegend"></div>
+    <div id="cIndex"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card chart">
+      <h2>Attendance</h2>
+      <p class="cap" id="attCap"></p>
+      <div id="cAtt"></div>
+    </section>
+    <section class="card chart">
+      <h2>Ticket price</h2>
+      <p class="cap" id="priceCap"></p>
+      <div id="cPrice"></div>
+    </section>
+    <section class="card chart">
+      <h2 id="tourTitle">Host-region tourism</h2>
+      <p class="cap" id="tourCap"></p>
+      <div id="cTour"></div>
+    </section>
+    <section class="card chart">
+      <h2>Claimed economic impact</h2>
+      <p class="cap" id="impCap"></p>
+      <div id="cImp"></div>
+    </section>
+    <section class="card chart">
+      <h2>Music-industry revenue</h2>
+      <p class="cap">Global, US$ billions. IMS figures are the value first reported each year; MIDiA took over the method in 2023, so the series breaks there.</p>
+      <div class="legend"><span><i style="background:var(--s3)"></i>Electronic music industry (IMS)</span><span><i style="background:var(--s1)"></i>All recorded music (IFPI)</span></div>
+      <div id="cInd"></div>
+    </section>
+    <section class="card chart">
+      <h2>Automation adoption</h2>
+      <p class="cap">Share of new daily uploads to Deezer detected as fully AI-generated. The only platform publishing this regularly.</p>
+      <div id="cAI"></div>
+    </section>
+  </div>
+
+  <section class="card wide">
+    <div class="row">
+      <div>
+        <h2>The dataset</h2>
+        <p class="cap">Every number, with its source. Blank cells mean no reliable public figure was found.</p>
+      </div>
+      <button class="btn" id="csv">Download CSV</button>
+    </div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Reading it carefully</h2>
+    <ul class="notes">
+      <li><b>Impact studies are paid for by promoters.</b> Every EDC figure comes from Beacon Economics studies commissioned by Insomniac; Coachella figures come from analysts working with Goldenvoice or from the state, often without a published method. Treat them as claims.</li>
+      <li><b>Prices are the lowest advertised 3-day GA tier</b>, not what most fans pay. Both festivals use tiered, rising prices, and fee treatment differs by year (noted in the table).</li>
+      <li><b>Coachella stopped reporting grosses to Billboard Boxscore after 2017</b>, so attendance after that comes from Indio city ticket-tax records and press estimates.</li>
+      <li><b>2020 and 2021 are pandemic years.</b> EDC 2021 ran in October; Coachella was cancelled both years.</li>
+      <li><b>Timing matters:</b> AutoMix shipped in September 2025, so only the 2026 festivals sit fully after it. This is a correlation sketch, not a causal test.</li>
+    </ul>
+  </section>
+
+  <section class="card wide">
+    <h2>Sources</h2>
+    <ol class="srcs" id="srcs"></ol>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+// ---------- sources ----------
+const S = {
+  lvsun25: ["Las Vegas Sun, history of EDC Las Vegas (2025)", "https://lasvegassun.com/news/2025/may/08/under-the-electric-sky-the-history-of-edc-las-vega/"],
+  wikiedc: ["Wikipedia, Electric Daisy Carnival", "https://en.wikipedia.org/wiki/Electric_Daisy_Carnival"],
+  rj14: ["Las Vegas Review-Journal, EDC by the numbers (2014)", "https://neon.reviewjournal.com/entertainment/electric-daisy-carnival-by-the-numbers/"],
+  ksnv17: ["KSNV News 3, EDC 2017 day 3", "https://cnycentral.com/news/entertainment/edc-day-3-135k-attend-38-felony-arrests-342-medical-calls"],
+  lvsun18: ["Las Vegas Sun, 411,400 attended EDC (2018)", "https://www.lasvegassun.com/news/2018/may/21/more-than-400000-attended-electric-daisy-carnival/"],
+  wikiwand: ["Wikiwand, Electric Daisy Carnival (event table)", "https://www.wikiwand.com/en/Electric_Daisy_Carnival"],
+  rj22: ["Las Vegas Review-Journal, EDC 2022 ~166,000/day", "https://www.reviewjournal.com/entertainment/music/edc-2023-dates-announced-for-las-vegas-2582968"],
+  edmt25: ["EDMTunes, EDC Las Vegas 2025", "https://www.edmtunes.com/2025/05/edc-las-vegas-2025-a-festival-for-the-record-books/"],
+  eb: ["ExpertBeacon, EDC ticket price history", "https://expertbeacon.com/how-much-do-electric-daisy-carnival-tickets-cost-an-in-depth-look/"],
+  fh15: ["Fine Homes LV, EDC 2015 on-sale details", "http://www.finehomeslv.com/blog/2015-electric-daisy-carnival-las-vegas-announces-dates-sale-details/"],
+  oc19: ["Orange County EDM, EDC 2019 tickets", "https://orangecountyedm.com/2018/09/28/edc-las-vegas-2019-tickets/"],
+  sk24: ["Sportskeeda, EDC 2024 tickets", "https://www.sportskeeda.com/pop-culture/edc-festival-2024-tickets-dates-venues"],
+  sc26: ["Soapcentral, EDC 2026 presale", "https://bravo-www.soapcentral.com/music/edc-las-vegas-2026-presale-dates-lineup-tickets-everything-need-know"],
+  mt14: ["Music Times, EDC impact 2011–2013 (Beacon Economics)", "https://www.musictimes.com/amp/articles/16016/20141117/electric-daisy-carnival-las-vegas-economic-impact-near-1-billion-clark-county.htm"],
+  tw15: ["Travel Weekly, Beacon Economics EDC 2015 report", "https://www.travelweekly.com/North-America-Travel/Insights/Electric-Daisy-Carnival-grows-beyond-the-Speedway"],
+  rj22i: ["Las Vegas Review-Journal, EDC 2022 economic output", "https://develop.reviewjournal.com/?p=2546143"],
+  lvcvaH: ["LVCVA, Historical visitation 1970–2023", "https://lvcva.com/research/visitor-statistics"],
+  lvcva24: ["LVCVA, 2024 tourism indicators", "https://epubs.nsla.nv.gov/statepubs/epubs/651944-2024.pdf"],
+  lvcva25: ["LVCVA, 38.5M visitors in 2025", "https://press.lvcva.com/news-releases/las-vegas-welcomes-38-5-million-visitors-in-a-complex-year-marked-by-shifting-travel-dynamics/s/eb1a5d19-71e6-4df5-b0da-c20fc38fa2ac"],
+  gram: ["GRAMMY.com, Coachella 2017 gross & 2012 history", "https://www.grammy.com/news/music-festivals-2017-coachella-hauls-record-114-million-profit"],
+  fort13: ["Fortune, how festivals make money (2012 tickets)", "https://dc.fortune.com/2013/07/03/how-music-festivals-make-money/"],
+  bb14: ["Billboard, Coachella breaks Boxscore record (2013 gross)", "http://www.billboard.com/biz/articles/news/touring/6150327/coachella-breaks-boxscore-record-again"],
+  bb15: ["Billboard, Coachella 2015 earns $84M", "https://billboard.com/articles/business/6633636/coachella-2015-earnings-84-million-breaks-attendance-records"],
+  dm16: ["Daily Mile, Coachella crosses $100M (2016 gross)", "https://api.thedailymile.co.uk/coachella-crosses-100-million-mark-with-help-from-city-officials.html"],
+  bb17: ["Billboard, Coachella grossed $114.6M (2017)", "https://www.billboard.com/articles/business/8005736/coachella-festival-2017-114-million-gross"],
+  ps17: ["Pollstar, capacity 99k (2015–16) to 125k/weekend (2017)", "https://news.pollstar.com/2018/01/05/coachella-is-once-again-the-highest-grossing-festival-in-the-world/"],
+  wikic: ["Wikipedia, Coachella", "https://en.wikipedia.org/wiki/Coachella"],
+  ps24: ["Pollstar, Indio city ticket records 2024", "https://news.pollstar.com/?p=975569"],
+  nbc26: ["NBC Palm Springs, $700M impact & 2025 sales", "https://www.nbcpalmsprings.com/local-and-community/2026/04/13/coachella-and-stagecoach-generate-700-million-boost-indio-economy-and-jobs"],
+  aol25: ["AOL, Coachella pass prices 2012 & 2015", "https://aol.com/coachella-music-vibes-high-food-094057203.html"],
+  bbc24: ["Billboard, Coachella GA $429 (2019), $449 (2022), $499 (2024)", "https://ca.billboard.com/business/touring/coachella-ticket-sales-lower-than-usual-2024-festival-trend-1235655410/"],
+  fo25: ["Far Out, Coachella 2025 standard ticket $599", "https://faroutmagazine.co.uk/coachella-2025-ticket-holders-payment-plan/"],
+  aol26: ["AOL, Coachella 2026 ticket prices", "https://www.aol.com/entertainment/much-coachella-2026-tickets-prices-230524137.html"],
+  spin12: ["SPIN, Coachella 2012 economic analysis ($254.4M)", "https://spinmagazine.com/2012/10/coachella-indio-goldenvoice-profits/"],
+  mm16: ["Mixmag, Coachella helps generate ~$704M (2016)", "https://mixmag.net/read/coachella-helps-generate-around-704-million-news"],
+  gps19: ["Tourism Economics for Visit Greater Palm Springs, 2019", "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/palmsprings/2019_Economic_Impact_of_Tourism_in_Greater_Palm_Springs_5_12_Contents_FINAL_81c9c0ce-afcc-4011-90a5-f9eeaec8e62c.pdf"],
+  gps22: ["Tourism Economics for Visit Greater Palm Springs, 2022", "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/palmsprings/2022_Economic_Impact_of_Tourism_in_Greater_Palm_Springs_7c0d318c-2054-4ebe-96d2-e1a3210e3564.pdf"],
+  gps23: ["Visit Greater Palm Springs, 2023 overview", "https://www.visitgreaterpalmsprings.com/partnerportal/research-reports/2023-annual-report/2023-overview/"],
+  gps24: ["Visit Greater Palm Springs, tourism 2024", "https://www.visitgreaterpalmsprings.com/economic-development/industries/tourism/"],
+  ims16: ["Mixmag, IMS report: $7.4B", "https://mixmag.net/amp/electronic-music-industry-sees-significant-growth-and-is-worth-7-4-billion"],
+  ims17: ["Billboard, IMS 2018: $7.3B", "https://www.billboard.com/?p=8457536"],
+  ims18: ["Music Week, IMS 2019: $7.2B", "https://www.musicweek.com/live/read/value-of-electronic-music-industry-dips-1-to-5-7-billion/076279"],
+  ims20: ["Resident Advisor, IMS 2021: $3.4B (2019 $7.3B)", "https://ra.co/news/75593"],
+  ims21: ["DJ Mag, IMS 2022: $6B", "https://djmag.com/news/electronic-music-industry-value-rose-6-billion-2021-ims-report-reveals"],
+  ims22: ["Music Week, IMS 2023: $11.3B", "https://www.musicweek.com/labels/read/ims-business-report-2023-global-dance-music-sector-revenues-up-34/087826"],
+  ims23: ["DJ Mag, IMS 2024: $11.8B", "https://djmag.com/news/dance-music-industry-value-reaches-118-billion-ims-business-report-shows"],
+  ims24: ["Mixmag, IMS 2025: $12.9B", "https://mixmag.net/read/electronic-music-industry-grew-12-9-billion-ims-business-report-2025-2024-ibiza-news"],
+  ims25: ["MIDiA Research, IMS 2025/26: $15.1B", "https://www.midiaresearch.com/blog/ims-electronic-music-business-report-20256"],
+  ifpi22: ["WEF/Statista, IFPI 2022: $26.2B", "https://weforum.org/stories/2023/03/charted-the-impact-of-streaming-on-the-music-industry"],
+  ifpi23: ["Billboard, IFPI 2024 report: $28.6B", "https://billboard.com/business/business-news/ifpi-global-report-2024-music-business-revenue-market-share-1235637873"],
+  ifpi24: ["IFPI, Global Music Report 2025: $29.6B", "https://www.ifpi.org/?p=13686"],
+  ifpi25: ["IFPI, Global Music Report 2026: $31.7B", "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/"],
+  dz25: ["TechCrunch, Deezer AI upload share 2025–26", "https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/"],
+  dz25b: ["TechCrunch, Deezer Sept & Nov 2025", "https://techcrunch.com/?p=3144590"],
+  dz26: ["Deezer newsroom, >50% of uploads (July 2026)", "https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/"],
+  mm25: ["Mixmag, Apple AutoMix & DJ with Apple Music (2025)", "https://mixmag.net/read/apple-music-launches-new-automix-feature-that-blends-tracks-together-using-ai-tech"],
+  apple: ["Apple Support, AutoMix requires iOS 26", "https://support.apple.com/guide/iphone/aside/iphcba31c44b/ios"],
+  dzTag: ["TechCrunch, Deezer tagging AI tracks since June 2025", "https://www.techcrunch.com/2026/04/20/deezer-says-44-of-songs-uploaded-to-its-platform-daily-are-ai-generated/"],
+  mr25: ["MacRumors, Spotify mixing feature after AutoMix", "https://www.macrumors.com/how-to/ios-enable-automix-feature-apple-music/"]
+};
+
+// ---------- data: [year, value, source, note] ----------
+const CASES = {
+  edc: {
+    name: "EDC Las Vegas", short: "EDC",
+    why: "Main case study. The world's largest dance-music festival, built entirely on DJs, in a city whose economy is tourism. If automated mixing changes anything, it should show here.",
+    attUnit: "Total 3-night attendance",
+    attendance: [
+      [2011, 230000, "lvsun25"], [2012, 320000, "wikiedc"], [2013, 345000, "mt14", "Beacon Economics count"], [2014, 400000, "rj14", "tickets sold"],
+      [2015, 405000, "lvsun25", "\"more than 405,000\""], [2016, 405000, "lvsun25", "\"more than 405,000\""], [2017, 400000, "ksnv17", "\"over 400,000\""],
+      [2018, 411400, "lvsun18"], [2019, 450000, "wikiwand", "unsourced table, low confidence"],
+      [2022, 498000, "rj22", "derived: ~166,000/day × 3"], [2023, 525000, "wikiedc", "record"], [2024, 525000, "wikiwand"], [2025, 525000, "edmt25"], [2026, 500000, "wikiedc", "\"500,000+\"; sold out with no general sale"]
+    ],
+    price: [
+      [2011, 215, "eb", "incl. taxes & fees"], [2015, 329, "fh15", "+ fees"], [2017, 335, "eb", "+ fees"], [2018, 325, "eb", "+ fees"], [2019, 319, "oc19", "+ fees"],
+      [2021, 379, "eb", "+ fees"], [2024, 349, "sk24", "+ fees, first tier"], [2026, 524.99, "sc26", "all-in, Future Owl tier"]
+    ],
+    impact: [
+      [2011, 136, "mt14", "Beacon Economics, paid by Insomniac"], [2012, 207, "mt14", "Beacon Economics, paid by Insomniac"], [2013, 278, "mt14", "Beacon Economics, paid by Insomniac"],
+      [2015, 350.3, "tw15", "Beacon Economics, paid by Insomniac"], [2022, 336.7, "rj22i", "figure provided by EDC"]
+    ],
+    impactCap: "Clark County, US$ millions. All figures from the promoter or its commissioned studies.",
+    tourTitle: "Las Vegas visitors", tourCap: "Annual visitor volume, millions (LVCVA).",
+    tourism: [
+      [2011, 38.93, "lvcvaH"], [2012, 39.73, "lvcvaH"], [2013, 39.67, "lvcvaH"], [2014, 41.13, "lvcvaH"], [2015, 42.31, "lvcvaH"], [2016, 42.94, "lvcvaH"],
+      [2017, 42.21, "lvcvaH"], [2018, 42.12, "lvcvaH"], [2019, 42.52, "lvcvaH"], [2020, 19.03, "lvcvaH"], [2021, 32.23, "lvcvaH"], [2022, 38.83, "lvcvaH"],
+      [2023, 40.83, "lvcvaH"], [2024, 41.68, "lvcva24"], [2025, 38.55, "lvcva25"]
+    ],
+    tourName: "Las Vegas visitors"
+  },
+  coachella: {
+    name: "Coachella", short: "Coachella",
+    why: "Comparison case. Multi-genre and far less DJ-driven, so it works as a control: if live demand moves the same way at both, automation is probably not the reason.",
+    attUnit: "Tickets sold across both weekends",
+    attendance: [
+      [2012, 158387, "fort13"], [2014, 193000, "bb15"], [2015, 198000, "ps17", "99,000 per weekend"], [2016, 198000, "ps17", "99,000 per weekend"],
+      [2017, 250000, "bb17"], [2018, 245000, "wikic", "estimate"], [2024, 161838, "ps24", "81,690 + 80,148 (Indio records)"], [2025, 240000, "nbc26", "~120,000 per weekend"]
+    ],
+    gross: [[2012, 47.3, "gram"], [2013, 67.2, "bb14"], [2014, 78.3, "bb15"], [2015, 84.3, "bb15"], [2016, 94, "dm16", "\"just over $94M\""], [2017, 114.6, "bb17"]],
+    price: [
+      [2012, 315, "aol25"], [2015, 375, "aol25"], [2019, 429, "bbc24"], [2022, 449, "bbc24"], [2024, 499, "bbc24"], [2025, 599, "fo25"], [2026, 549, "aol26", "weekend 2; weekend 1 from $649"]
+    ],
+    impact: [
+      [2012, 254.4, "spin12", "Coachella Valley Economic Partnership analysis"], [2016, 704, "mm16", "projection linked to Goldenvoice-affiliated analyst"],
+      [2025, 700, "nbc26", "Coachella + Stagecoach combined, state release, no method published"]
+    ],
+    impactCap: "Coachella Valley, US$ millions. Scope differs by study (see table).",
+    tourTitle: "Greater Palm Springs visitors", tourCap: "Annual visitors, millions (Tourism Economics for Visit Greater Palm Springs).",
+    tourism: [[2015, 12.9, "gps19"], [2019, 14.1, "gps19"], [2022, 14.1, "gps22"], [2023, 14.4, "gps23"], [2024, 14.5, "gps24"]],
+    tourName: "Greater Palm Springs visitors"
+  }
+};
+CASES.coachella.attendance.push([2019, 250000, "wikic", "sold out at 125,000/weekend cap"], [2022, 250000, "wikic", "sold out at 125,000/weekend cap"]);
+CASES.coachella.attendance.sort((a, b) => a[0] - b[0]);
+
+const IMS = [[2016, 7.4, "ims16"], [2017, 7.3, "ims17"], [2018, 7.2, "ims18"], [2019, 7.3, "ims20"], [2020, 3.4, "ims20"], [2021, 6.0, "ims21"], [2022, 11.3, "ims22", "new MIDiA method"], [2023, 11.8, "ims23"], [2024, 12.9, "ims24"], [2025, 15.1, "ims25"]];
+const IFPI = [[2022, 26.2, "ifpi22"], [2023, 28.6, "ifpi23"], [2024, 29.6, "ifpi24"], [2025, 31.7, "ifpi25"]];
+const AI = [["2025-01", 10, "dz25"], ["2025-04", 18, "dz25"], ["2025-09", 28, "dz25b"], ["2025-11", 34, "dz25b"], ["2026-01", 39, "dz25"], ["2026-04", 44, "dz25"], ["2026-06", 50, "dz26", "peak, \"more than 50%\""]];
+const MILESTONES = [
+  [2025.0, "Jan 2025", "Deezer launches AI-music detection", "dz25"],
+  [2025.29, "Apr 2025", "DJ with Apple Music: catalog in rekordbox, Serato, djay", "mm25"],
+  [2025.45, "Jun 2025", "Apple announces AutoMix; Deezer starts tagging AI tracks", "mm25"],
+  [2025.71, "Sep 2025", "AutoMix ships to all users with iOS 26; Spotify follows with its own mixing", "apple"],
+  [2026.45, "Jun 2026", "AI tracks pass 50% of Deezer's daily uploads", "dz26"]
+];
+
+// ---------- helpers ----------
+const tip = document.getElementById("tip");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = n => n >= 1000 ? n.toLocaleString("en-US") : (Math.round(n * 10) / 10).toString();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+const srcLine = (id, note) => `<div class="src">${note ? esc(note) + " · " : ""}${esc(S[id][0])}</div>`;
+function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return 10 * p; }
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+
+// Generic chart. series: [{name, color, pts:[[x,y,src,note]], type:'line'|'bar'}]
+function chart(host, { series, x0, x1, yMax, yMin = 0, yFmt = fmt, unit = "", h = 240, xTicks, markers = [], refY, xLabel = v => v }) {
+  host.innerHTML = "";
+  const W = Math.max(320, Math.round(host.clientWidth || 560)), H = h, m = { l: 44, r: 12, t: 12, b: 26 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, host);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const bars = series.filter(s => s.type === "bar");
+  const step = iw / (x1 - x0 + (bars.length ? 1 : 0));
+  const X = v => m.l + (v - x0 + (bars.length ? 0.5 : 0)) * step;
+  const top = yMax ?? niceMax(Math.max(...series.flatMap(s => s.pts.map(p => p[1]))));
+  const Y = v => m.t + ih - (v - yMin) / (top - yMin) * ih;
+  for (let i = 0; i <= 4; i++) {
+    const v = yMin + (top - yMin) * i / 4, y = Y(v);
+    el("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: i ? "gl" : "base" }, svg);
+    el("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }, svg).textContent = yFmt(v);
+  }
+  (xTicks || []).forEach(t => { el("text", { x: X(t), y: H - 8, "text-anchor": "middle" }, svg).textContent = xLabel(t); });
+  if (refY != null) el("line", { x1: m.l, x2: W - m.r, y1: Y(refY), y2: Y(refY), stroke: css("--muted"), "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+  markers.forEach(mk => {
+    const x = X(mk[0]);
+    el("line", { x1: x, x2: x, y1: m.t, y2: m.t + ih, stroke: css("--mark"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+    const hit = el("rect", { x: x - 7, y: m.t, width: 14, height: ih, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => showTip(e, `<b>${esc(mk[1])}</b><br>${esc(mk[2])}${srcLine(mk[3])}`));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  const bw = Math.min(28, step / Math.max(1, bars.length) - 2);
+  bars.forEach((s, bi) => s.pts.forEach(p => {
+    const x = X(p[0]) - (bars.length * bw) / 2 + bi * bw, y = Y(p[1]), base = Y(Math.max(0, yMin));
+    const r = Math.min(4, (base - y) / 2, bw / 2);
+    el("path", { d: `M${x},${base}V${y + r}q0,-${r} ${r},-${r}h${bw - 2 * r}q${r},0 ${r},${r}V${base}Z`, fill: s.color }, svg);
+  }));
+  series.filter(s => s.type !== "bar").forEach(s => {
+    // break line across gaps > 1 year when s.gapBreak
+    let d = "", prev = null;
+    s.pts.forEach(p => { const cmd = (!prev || (s.gapBreak && p[0] - prev[0] > s.gapBreak)) ? "M" : "L"; d += `${cmd}${X(p[0])},${Y(p[1])}`; prev = p; });
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    s.pts.forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 4, fill: s.color, stroke: css("--panel"), "stroke-width": 2 }, svg));
+  });
+  // hover: per-x column
+  const xs = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
+  const guide = el("line", { y1: m.t, y2: m.t + ih, stroke: css("--muted"), "stroke-width": 1, opacity: 0 }, svg);
+  const ov = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+  ov.addEventListener("mousemove", e => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    let best = xs[0]; xs.forEach(v => { if (Math.abs(X(v) - px) < Math.abs(X(best) - px)) best = v; });
+    const mk = markers.find(k => Math.abs(X(k[0]) - px) < 8);
+    if (mk) { guide.setAttribute("opacity", 0); return showTip(e, `<b>${esc(mk[1])}</b><br>${esc(mk[2])}${srcLine(mk[3])}`); }
+    guide.setAttribute("x1", X(best)); guide.setAttribute("x2", X(best)); guide.setAttribute("opacity", .5);
+    const rows = series.map(s => { const p = s.pts.find(q => q[0] === best); return p ? `<div><span style="color:${s.color}">●</span> ${esc(s.name)}: <b>${yFmt(p[1], true)}${unit}</b>${srcLine(p[2], p[3])}</div>` : ""; }).join("");
+    showTip(e, `<b>${esc(xLabel(best))}</b>${rows}`);
+  });
+  ov.addEventListener("mouseleave", () => { hideTip(); guide.setAttribute("opacity", 0); });
+}
+
+// ---------- render ----------
+let current = "edc";
+function render() {
+  const c = CASES[current];
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.case === current));
+  document.getElementById("why").textContent = c.why;
+  const s1 = css("--s1"), s2 = css("--s2"), s3 = css("--s3");
+
+  // tiles
+  const a = c.attendance, p = c.price, t = c.tourism, im = c.impact;
+  const aLast = a[a.length - 1], aFirst = a[0], pLast = p[p.length - 1], pFirst = p[0];
+  const t19 = t.find(r => r[0] === 2019), tLast = t[t.length - 1];
+  document.getElementById("tiles").innerHTML = [
+    ["Attendance " + aLast[0], fmt(aLast[1]), `${aFirst[0]}: ${fmt(aFirst[1])}`],
+    ["Lowest GA pass " + pLast[0], "$" + Math.round(pLast[1]), `${pFirst[0]}: $${pFirst[1]} (+${Math.round((pLast[1] / pFirst[1] - 1) * 100)}%)`],
+    ["Latest impact claim", "$" + fmt(im[im.length - 1][1]) + "M", `${im[im.length - 1][0]} · who paid for it: see table`],
+    [c.tourName + " " + tLast[0], tLast[1].toFixed(1) + "M", t19 ? `${((tLast[1] / t19[1] - 1) * 100).toFixed(1)}% vs 2019` : ""]
+  ].map(r => `<div class="card tile"><div class="k">${r[0]}</div><div class="v">${r[1]}</div><div class="d">${r[2]}</div></div>`).join("");
+
+  // index chart (2019 = 100)
+  const idx = (rows) => { const b = rows.find(r => r[0] === 2019)[1]; return rows.filter(r => r[0] >= 2016).map(r => [r[0], r[1] / b * 100, r[2], (r[3] ? r[3] + "; " : "") + "raw " + fmt(r[1])]); };
+  const idxSeries = [
+    { name: c.short + " attendance", color: s1, pts: idx(c.attendance), gapBreak: 2 },
+    { name: c.tourName, color: s2, pts: idx(c.tourism), gapBreak: 3 },
+    { name: "Electronic music industry (IMS)", color: s3, pts: idx(IMS) }
+  ];
+  document.getElementById("idxLegend").innerHTML = idxSeries.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("") + `<span><i class="dash"></i>Automation milestone</span>`;
+  chart(document.getElementById("cIndex"), { series: idxSeries, x0: 2016, x1: 2026.6, yMax: 240, unit: "", yFmt: v => Math.round(v), xTicks: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], markers: MILESTONES, refY: 100, h: 280 });
+
+  // attendance
+  document.getElementById("attCap").textContent = c.attUnit + ". Missing years have no reliable public figure.";
+  const yrs = a.map(r => r[0]);
+  chart(document.getElementById("cAtt"), { series: [{ name: "Attendance", color: s1, type: "bar", pts: a }], x0: 2011, x1: 2026, yMax: current === "edc" ? 600000 : 300000, yFmt: (v, full) => full ? fmt(v) : (v / 1000) + "k", xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+
+  // price
+  document.getElementById("priceCap").textContent = "Lowest advertised 3-day general-admission tier, US$, nominal. Fee treatment varies (see table).";
+  chart(document.getElementById("cPrice"), { series: [{ name: "GA pass", color: s1, pts: p }], x0: 2011, x1: 2026, yMax: 800, unit: "", yFmt: (v, full) => "$" + (full ? (Math.round(v * 100) / 100) : Math.round(v)), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+
+  // tourism
+  document.getElementById("tourTitle").textContent = c.tourTitle;
+  document.getElementById("tourCap").textContent = c.tourCap;
+  chart(document.getElementById("cTour"), { series: [{ name: c.tourName, color: s2, pts: t }], x0: 2011, x1: 2026, yMax: current === "edc" ? 50 : 20, unit: "M", yFmt: v => (Math.round(v * 100) / 100).toString(), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+
+  // impact
+  document.getElementById("impCap").textContent = c.impactCap;
+  chart(document.getElementById("cImp"), { series: [{ name: "Claimed impact", color: s1, type: "bar", pts: im }], x0: 2011, x1: 2026, yMax: 800, unit: "M", yFmt: (v, full) => "$" + fmt(v), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+
+  // industry + AI (case-independent)
+  chart(document.getElementById("cInd"), { series: [{ name: "Electronic (IMS)", color: s3, pts: IMS }, { name: "Recorded (IFPI)", color: s1, pts: IFPI }], x0: 2016, x1: 2025, yMax: 40, unit: "B", yFmt: (v, full) => "$" + (Math.round(v * 10) / 10), xTicks: [2016, 2018, 2020, 2022, 2024] });
+  const months = AI.map(r => { const [y, mo] = r[0].split("-").map(Number); return [y + (mo - 1) / 12, r[1], r[2], r[3]]; });
+  const mLabel = v => { const y = Math.floor(v + 1e-6), mo = Math.round((v - y) * 12); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][mo] + " " + y; };
+  chart(document.getElementById("cAI"), { series: [{ name: "AI share of uploads", color: css("--mark"), pts: months }], x0: 2025, x1: 2026.5, yMax: 60, unit: "%", yFmt: v => Math.round(v), xTicks: [2025, 2025.5, 2026, 2026.5], xLabel: mLabel });
+
+  renderTable();
+}
+
+// ---------- table + csv ----------
+function rows() {
+  const out = [];
+  for (const key of ["edc", "coachella"]) {
+    const c = CASES[key];
+    const add = (metric, unit, arr) => arr.forEach(r => out.push([c.name, r[0], metric, r[1], unit, r[3] || "", S[r[2]][0], S[r[2]][1]]));
+    add("Attendance", "people", c.attendance);
+    add("Lowest GA 3-day pass", "USD", c.price);
+    if (c.gross) add("Box office gross", "USD millions", c.gross);
+    add("Claimed economic impact", "USD millions", c.impact);
+    add(c.tourName, "millions", c.tourism);
+  }
+  IMS.forEach(r => out.push(["Global", r[0], "Electronic music industry value (IMS, as first reported)", r[1], "USD billions", r[3] || "", S[r[2]][0], S[r[2]][1]]));
+  IFPI.forEach(r => out.push(["Global", r[0], "Recorded music revenue (IFPI)", r[1], "USD billions", "", S[r[2]][0], S[r[2]][1]]));
+  AI.forEach(r => out.push(["Deezer", r[0], "AI-generated share of daily uploads", r[1], "percent", r[3] || "", S[r[2]][0], S[r[2]][1]]));
+  MILESTONES.forEach(r => out.push(["Automation", r[1], "Milestone", "", "", r[2], S[r[3]][0], S[r[3]][1]]));
+  return out;
+}
+function renderTable() {
+  const filt = rows().filter(r => r[0] === CASES[current].name || !["EDC Las Vegas", "Coachella"].includes(r[0]));
+  document.getElementById("tbl").innerHTML = `<thead><tr><th>Case</th><th>Year</th><th>Metric</th><th>Value</th><th>Unit</th><th>Note</th><th>Source</th></tr></thead><tbody>` +
+    filt.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${r[3] === "" ? "" : fmt(r[3])}</td><td>${esc(r[4])}</td><td class="flag">${esc(r[5])}</td><td><a href="${esc(r[7])}" target="_blank" rel="noopener">${esc(r[6])}</a></td></tr>`).join("") + "</tbody>";
+}
+document.getElementById("csv").addEventListener("click", () => {
+  const q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const csv = [["case", "year", "metric", "value", "unit", "note", "source", "url"], ...rows()].map(r => r.map(q).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "festival-automation-dataset.csv"; a.click();
+});
+document.getElementById("srcs").innerHTML = Object.values(S).map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { current = b.dataset.case; try { history.replaceState(null, "", "#" + current); } catch (e) {} render(); }));
+if (location.hash === "#coachella") current = "coachella";
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+render();
+</script>
+</body>
+</html>
