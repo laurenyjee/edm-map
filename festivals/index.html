@@ -69,6 +69,13 @@
   .srcs { font-size: 13px; columns: 2 320px; padding-left: 18px; }
   .srcs li { break-inside: avoid; margin-bottom: 4px; }
   .flag { color: var(--muted); }
+.hb { display: grid; grid-template-columns: 150px 1fr 64px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
+.hb-t { height: 12px; background: var(--grid); border-radius: 6px; overflow: hidden; }
+.hb-t i { display: block; height: 100%; border-radius: 6px; }
+.hb-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.hb-tot { border-top: 1px solid var(--line); padding-top: 6px; font-weight: 700; }
+.hb-tot .hb-t { background: transparent; }
+
 </style>
 </head>
 <body>
@@ -129,7 +136,64 @@
     </section>
   </div>
 
-  <section class="card wide">
+  <section class="card wide" id="econ" hidden>
+<h2>Coachella 2026: how the money might flow (unverified estimate)</h2>
+<p class="cap">From an unsourced infographic circulating online. Artist fees are rumours, and Goldenvoice/AEG doesn't publish these figures. Treat every number here as a guess, not data, so none of it goes into the charts above or the CSV.</p>
+<div class="grid2" style="margin-bottom:8px">
+<div>
+<div class="legend"><span><i style="background:var(--s1)"></i>Money in</span></div>
+<div class="hb"><div class="hb-l">GA tickets</div><div class="hb-t"><i style="width:100.0%;background:var(--s1)"></i></div><div class="hb-v">$96.1M</div></div>
+<div class="hb"><div class="hb-l">VIP tickets</div><div class="hb-t"><i style="width:32.5%;background:var(--s1)"></i></div><div class="hb-v">$31.2M</div></div>
+<div class="hb"><div class="hb-l">Sponsors</div><div class="hb-t"><i style="width:31.2%;background:var(--s1)"></i></div><div class="hb-v">$30.0M</div></div>
+<div class="hb"><div class="hb-l">Food & beverage</div><div class="hb-t"><i style="width:22.9%;background:var(--s1)"></i></div><div class="hb-v">$22.0M</div></div>
+<div class="hb"><div class="hb-l">Merch</div><div class="hb-t"><i style="width:10.4%;background:var(--s1)"></i></div><div class="hb-v">$10.0M</div></div>
+<div class="hb"><div class="hb-l">Shuttle passes</div><div class="hb-t"><i style="width:8.2%;background:var(--s1)"></i></div><div class="hb-v">$7.9M</div></div>
+<div class="hb"><div class="hb-l">Parking & camping</div><div class="hb-t"><i style="width:6.2%;background:var(--s1)"></i></div><div class="hb-v">$6.0M</div></div>
+<div class="hb"><div class="hb-l">Hotel & travel packages</div><div class="hb-t"><i style="width:3.0%;background:var(--s1)"></i></div><div class="hb-v">$2.9M</div></div>
+<div class="hb hb-tot"><div class="hb-l">Sum of line items</div><div class="hb-t"></div><div class="hb-v">$206.1M</div></div>
+</div>
+<div>
+<div class="legend"><span><i style="background:var(--s2)"></i>Money out</span></div>
+<div class="hb"><div class="hb-l">Headliners</div><div class="hb-t"><i style="width:25.0%;background:var(--s2)"></i></div><div class="hb-v">$24.0M</div></div>
+<div class="hb"><div class="hb-l">Other named artists</div><div class="hb-t"><i style="width:17.6%;background:var(--s2)"></i></div><div class="hb-v">$17.0M</div></div>
+<div class="hb"><div class="hb-l">150+ other artists</div><div class="hb-t"><i style="width:30.2%;background:var(--s2)"></i></div><div class="hb-v">$29.1M</div></div>
+<div class="hb"><div class="hb-l">Stage & production</div><div class="hb-t"><i style="width:26.0%;background:var(--s2)"></i></div><div class="hb-v">$25.0M</div></div>
+<div class="hb"><div class="hb-l">Security & medical</div><div class="hb-t"><i style="width:15.6%;background:var(--s2)"></i></div><div class="hb-v">$15.0M</div></div>
+<div class="hb"><div class="hb-l">Logistics & operations</div><div class="hb-t"><i style="width:10.4%;background:var(--s2)"></i></div><div class="hb-v">$10.0M</div></div>
+<div class="hb"><div class="hb-l">Marketing</div><div class="hb-t"><i style="width:8.3%;background:var(--s2)"></i></div><div class="hb-v">$8.0M</div></div>
+<div class="hb"><div class="hb-l">Venue & permits</div><div class="hb-t"><i style="width:5.2%;background:var(--s2)"></i></div><div class="hb-v">$5.0M</div></div>
+<div class="hb hb-tot"><div class="hb-l">Sum of line items</div><div class="hb-t"></div><div class="hb-v">$133.0M</div></div>
+</div>
+</div>
+<p class="cap"><b style="color:var(--ink)">Implied profit: $73.1M (35% margin)</b> using the line items as given. The graphic itself claims $68.7M on $200.7M (~34%).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Flow</th><th>Item</th><th>How it's calculated</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>In</td><td>GA tickets</td><td class="flag">175,000 × $549</td><td class="n">$96.1M</td></tr>
+<tr><td>In</td><td>VIP tickets</td><td class="flag">25,000 × $1,249</td><td class="n">$31.2M</td></tr>
+<tr><td>In</td><td>Sponsors</td><td class="flag">Amex listed twice at $5M + $20M other sponsors</td><td class="n">$30.0M</td></tr>
+<tr><td>In</td><td>Food & beverage</td><td class="flag"></td><td class="n">$22.0M</td></tr>
+<tr><td>In</td><td>Merch</td><td class="flag"></td><td class="n">$10.0M</td></tr>
+<tr><td>In</td><td>Shuttle passes</td><td class="flag">25,000 × $150 (that math gives $3.75M)</td><td class="n">$7.9M</td></tr>
+<tr><td>In</td><td>Parking & camping</td><td class="flag">~40,000 cars</td><td class="n">$6.0M</td></tr>
+<tr><td>In</td><td>Hotel & travel packages</td><td class="flag"></td><td class="n">$2.9M</td></tr>
+<tr><td>Out</td><td>Headliners</td><td class="flag">Bieber $10M, Sabrina Carpenter $8M, Karol G $6M</td><td class="n">$24.0M</td></tr>
+<tr><td>Out</td><td>Other named artists</td><td class="flag">13 acts, $0.7M–$3M each (Young Thug listed twice)</td><td class="n">$17.0M</td></tr>
+<tr><td>Out</td><td>150+ other artists</td><td class="flag"></td><td class="n">$29.1M</td></tr>
+<tr><td>Out</td><td>Stage & production</td><td class="flag"></td><td class="n">$25.0M</td></tr>
+<tr><td>Out</td><td>Security & medical</td><td class="flag">~1,700 staff</td><td class="n">$15.0M</td></tr>
+<tr><td>Out</td><td>Logistics & operations</td><td class="flag"></td><td class="n">$10.0M</td></tr>
+<tr><td>Out</td><td>Marketing</td><td class="flag"></td><td class="n">$8.0M</td></tr>
+<tr><td>Out</td><td>Venue & permits</td><td class="flag"></td><td class="n">$5.0M</td></tr>
+</tbody></table></div>
+<ul class="notes">
+<li><b>The graphic's totals don't match its own lines.</b> Revenue lines sum to $206.1M, not $200.7M. It also lists total outgoing as $200.7M while claiming $68.7M profit, and those two can't both be true.</li>
+<li><b>Duplicates and arithmetic slips.</b> "Top sponsor Amex" ($5M) and Young Thug ($1M) each appear twice, and 25,000 × $150 shuttle passes is $3.75M, not $7.9M.</li>
+<li><b>Ticket counts look high.</b> 200,000 passes (175K GA + 25K VIP) is well above the ~120,000 per weekend reported for 2025 in the dataset above, unless the figure counts both weekends' passes.</li>
+</ul>
+</section>
+
+<section class="card wide">
     <div class="row">
       <div>
         <h2>The dataset</h2>
@@ -428,6 +492,7 @@ function render() {
 const cur = c.cur || "$";
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.case === current));
   document.getElementById("why").textContent = c.why;
+document.getElementById("econ").hidden = current !== "coachella";
   const s1 = css("--s1"), s2 = css("--s2"), s3 = css("--s3");
 
   // tiles
