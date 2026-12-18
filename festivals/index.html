@@ -81,6 +81,7 @@
     <div class="seg" role="group" aria-label="Case study">
       <button data-case="edc" aria-pressed="true">EDC Las Vegas</button>
       <button data-case="coachella" aria-pressed="false">Coachella</button>
+<button data-case="sonar" aria-pressed="false">Sónar Barcelona</button>
     </div>
     <p class="why" id="why"></p>
   </div>
@@ -140,13 +141,34 @@
   </section>
 
   <section class="card wide">
+<h2>Who owns the festival?</h2>
+<p class="cap">Each case sits inside a larger company. Ownership shapes ticketing and sponsorship and, for Sónar, how artists and audiences see the event.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Festival</th><th>Promoter</th><th>Owner</th><th>Key deals</th></tr></thead>
+<tbody>
+<tr><td>EDC Las Vegas</td><td>Insomniac Events</td><td>Insomniac, partnered with Live Nation</td><td>2013: "creative partnership" with Live Nation; press reported a ~50% stake for ~$50M, terms not confirmed (<a href="https://news.pollstar.com/2013/06/20/insomniac-hooks-up-with-ln/" target="_blank" rel="noopener">Pollstar</a>)</td></tr>
+<tr><td>Coachella</td><td>Goldenvoice</td><td>AEG</td><td>Goldenvoice is AEG's festival promoter (<a href="https://en.wikipedia.org/wiki/Coachella" target="_blank" rel="noopener">Wikipedia</a>)</td></tr>
+<tr><td>Sónar Barcelona</td><td>Advanced Music SL</td><td>Superstruct Entertainment → KKR, with CVC</td><td>2018: Superstruct, then backed by Providence Equity, buys a majority stake (<a href="https://ra.co/news/42088" target="_blank" rel="noopener">RA</a>). 2024: KKR buys Superstruct, 80+ festivals in 10 countries, reportedly valued at €1.3B (<a href="https://www.musicweek.com/live/read/global-investment-firm-kkr-acquires-festival-operator-superstruct-entertainment/090014" target="_blank" rel="noopener">Music Week</a>); CVC co-invests and the deal closes in October (<a href="https://www.cvc.com/media/news/2024/2024-10-28-cvc-joins-kkr-in-the-acquisition-of-superstruct-entertainment/" target="_blank" rel="noopener">CVC</a>). 2025: the founders step back (<a href="https://ra.co/news/83766" target="_blank" rel="noopener">RA</a>).</td></tr>
+</tbody></table></div>
+<h2 style="margin-top:16px">Why buy the underground?</h2>
+<ul class="notes">
+<li><b>A fragmented market to roll up.</b> Superstruct bought dozens of founder-run festivals and kept their local brands while sharing ticketing, sponsorship and back office. KKR pitched the deal on consumer spending shifting from goods to experiences.</li>
+<li><b>Credibility is the scarce part.</b> If AutoMix and AI uploads make recorded mixes cheap, curation, community and being in the room are what's left to sell. Sónar's brand rests on taste built over 30 years.</li>
+<li><b>A tourism export.</b> 53% of Sónar's 2014 audience came from abroad; 2018 visitors came from 119 countries.</li>
+<li><b>Public money too.</b> Sónar's promoter received about €552,000 in grants and aid in 2025 and €718,000 in 2024 (<a href="https://www.elsaltodiario.com/musica/dinero-publico-subvenciones-festivales-musica-barcelona-primavera-sound-sonar" target="_blank" rel="noopener">El Salto</a>).</li>
+<li><b>The risk: the asset is the scene's trust.</b> In 2025 more than 70 artists called on Sónar to distance itself from KKR's investments, citing Israel-linked holdings, and dozens withdrew across Superstruct festivals (<a href="https://mixmag.net/read/artists-sonar-barcelona-distance-kkr-superstruct-investments-news" target="_blank" rel="noopener">Mixmag</a>). Sónar said its independence remained intact (<a href="https://ra.co/news/82808" target="_blank" rel="noopener">RA</a>). Its headline total still set a record that year, while ticketed attendance at the main venues stayed flat.</li>
+</ul>
+</section>
+
+<section class="card wide">
     <h2>Reading it carefully</h2>
     <ul class="notes">
       <li><b>Impact studies are paid for by promoters.</b> Every EDC figure comes from Beacon Economics studies commissioned by Insomniac; Coachella figures come from analysts working with Goldenvoice or from the state, often without a published method. Treat them as claims.</li>
       <li><b>Prices are the lowest advertised 3-day GA tier</b>, not what most fans pay. Both festivals use tiered, rising prices, and fee treatment differs by year (noted in the table).</li>
       <li><b>Coachella stopped reporting grosses to Billboard Boxscore after 2017</b>, so attendance after that comes from Indio city ticket-tax records and press estimates.</li>
       <li><b>2020 and 2021 are pandemic years.</b> EDC 2021 ran in October; Coachella was cancelled both years.</li>
-      <li><b>Timing matters:</b> AutoMix shipped in September 2025, so only the 2026 festivals sit fully after it. This is a correlation sketch, not a causal test.</li>
+      <li><b>Sónar counts two ways.</b> Since 2024 its headline totals include OFFSónar and Sónar Week events in the city. The attendance chart uses ticketed Day + Night attendance so years compare; 2026 only published a combined total (shown in the table).</li>
+<li><b>Timing matters:</b> AutoMix shipped in September 2025, so only the 2026 festivals sit fully after it. This is a correlation sketch, not a causal test.</li>
     </ul>
   </section>
 
@@ -218,7 +240,33 @@ const S = {
   mm25: ["Mixmag, Apple AutoMix & DJ with Apple Music (2025)", "https://mixmag.net/read/apple-music-launches-new-automix-feature-that-blends-tracks-together-using-ai-tech"],
   apple: ["Apple Support, AutoMix requires iOS 26", "https://support.apple.com/guide/iphone/aside/iphcba31c44b/ios"],
   dzTag: ["TechCrunch, Deezer tagging AI tracks since June 2025", "https://www.techcrunch.com/2026/04/20/deezer-says-44-of-songs-uploaded-to-its-platform-daily-are-ai-generated/"],
-  mr25: ["MacRumors, Spotify mixing feature after AutoMix", "https://www.macrumors.com/how-to/ios-enable-automix-feature-apple-music/"]
+  mr25: ["MacRumors, Spotify mixing feature after AutoMix", "https://www.macrumors.com/how-to/ios-enable-automix-feature-apple-music/"],
+cn12: ["Catalan News, Sónar 2012: 98,000", "https://www.catalannews.com/culture/item/record-attendance-at-2012-sonar-electronic-music-festival"],
+wikis: ["Wikipedia, Sónar", "https://en.wikipedia.org/wiki/S%C3%B3nar"],
+cn14: ["Catalan News, Sónar 2014: 109,000 (53% foreign)", "https://www.catalannews.com/culture/item/109000-attend-barcelona-sonar-music-festival-featuring-massive-attack-nile-rodgers-chic-and-rudimental"],
+iq17: ["IQ, Sónar 2017: 123,000", "https://iq-mag.net/2017/06/alltime-high-attendance-sonar-2017-24/"],
+cn18: ["Catalan News, Sónar 2018: record 126,000", "https://www.catalannews.com/culture/item/sonar-festival-attracts-record-126000-visitors"],
+nd19: ["NacióDigital, Sónar 2019: 105,000", "https://naciodigital.cat/cultura-i-mitjans/el-sonar-2019-tanca-amb-105000-visitants.html"],
+cn22: ["Catalan News, Sónar 2022: 122,000", "https://www.catalannews.com/culture/item/sonar-2022-122000-attend-as-acts-like-c-tangana-and-nathy-peluso-bring-new-audience"],
+dl23: ["Diario de León (EFE), Sónar 2023: 120,000", "https://www.diariodeleon.es/cultura/230618/1448319/sonar-consolida-potencia-120-000-asistentes.html"],
+ara24: ["Ara, Sónar 2024: 120,000 at main venues", "https://es.ara.cat/cultura/festivales/sonar-reivindica-barcelona-capital-cultura-digital_1_5062108.html"],
+obs24: ["OBS Business School, Sónar 2024: 154,000 total", "https://www.obsbusiness.school/en/faculty-and-research/reports/economic-impact-on-the-live-music-industry-2025"],
+ara25: ["Ara, Sónar 2025: 119,000 at main venues", "https://en.ara.cat/culture/the-last-dance-at-sonar-in-montjuic_1_5412016.html"],
+cn25: ["Catalan News, Sónar 2025: 161,000 total", "https://www.catalannews.com/culture/item/sonar-2025-draws-record-161000-fans-despite-artist-cancelations"],
+cn26: ["Catalan News, Sónar 2026: 150,000 total", "https://www.catalannews.com/culture/item/150000-fans-enjoy-sonar-2026-as-new-edition-marked-by-change-of-directorship-and-location-draws-to-a-close"],
+son25: ["Sónar, SonarPass 2025 (€210 / €225)", "https://sonar.es/en"],
+son26: ["Sónar tickets, SonarPass 2026 (€175)", "https://sonar.es/en/tickets"],
+cn15: ["Catalan News, Sónar 2015 added €72M to Catalan GDP", "https://catalannews.com/culture/item/sonar-2015-added-72-million-euros-to-the-catalan-gdp"],
+col25: ["Colliers (INE data), Barcelona hotel travellers 2019–2024", "https://go.colliers.com/rs/427-KXE-423/images/Colliers_5Claves_MAD_Vs_BCN_Junio_2025_ES.pdf"],
+ra18: ["Resident Advisor, Superstruct buys majority stake in Sónar (2018)", "https://ra.co/news/42088"],
+kkr24: ["Business Wire, KKR to acquire Superstruct (2024)", "https://www.businesswire.com/news/home/20240621755499/en"],
+mw24: ["Music Week, KKR acquires Superstruct (FT: €1.3B valuation)", "https://www.musicweek.com/live/read/global-investment-firm-kkr-acquires-festival-operator-superstruct-entertainment/090014"],
+cvc24: ["CVC, joins KKR in Superstruct (closed Oct 2024)", "https://www.cvc.com/media/news/2024/2024-10-28-cvc-joins-kkr-in-the-acquisition-of-superstruct-entertainment/"],
+mm25b: ["Mixmag, 70+ artists call on Sónar to distance itself from KKR (2025)", "https://mixmag.net/read/artists-sonar-barcelona-distance-kkr-superstruct-investments-news"],
+ra25b: ["Resident Advisor, Sónar says its independence remains intact (2025)", "https://ra.co/news/82808"],
+ra25: ["Resident Advisor, Sónar founders step back (2025)", "https://ra.co/news/83766"],
+salto: ["El Salto, public subsidies to Sónar and Primavera Sound", "https://www.elsaltodiario.com/musica/dinero-publico-subvenciones-festivales-musica-barcelona-primavera-sound-sonar"],
+lnins: ["Pollstar, Insomniac–Live Nation partnership (2013)", "https://news.pollstar.com/2013/06/20/insomniac-hooks-up-with-ln/"]
 };
 
 // ---------- data: [year, value, source, note] ----------
@@ -270,7 +318,27 @@ const CASES = {
     tourTitle: "Greater Palm Springs visitors", tourCap: "Annual visitors, millions (Tourism Economics for Visit Greater Palm Springs).",
     tourism: [[2015, 12.9, "gps19"], [2019, 14.1, "gps19"], [2022, 14.1, "gps22"], [2023, 14.4, "gps23"], [2024, 14.5, "gps24"]],
     tourName: "Greater Palm Springs visitors"
-  }
+},
+sonar: {
+name: "Sónar Barcelona", short: "Sónar", cur: "€",
+why: "European case. Barcelona's festival of electronic music, creativity and technology since 1994; majority-owned by Superstruct since 2018, and so by KKR since 2024. Tests whether an underground-rooted, credibility-driven festival holds its value as an asset.",
+attUnit: "Ticketed Sónar by Day + by Night attendance (main venues)",
+attMax: 150000, priceMax: 300, impMax: 100, tourMax: 10,
+priceLabel: "SonarPass (3-day)",
+priceCap: "Cheapest advertised 3-day SonarPass, €, nominal, fees included. 2026 moved to a single venue (Fira Gran Via).",
+attendance: [
+[2012, 98000, "cn12"], [2013, 121000, "wikis", "20th anniversary"], [2014, 109000, "cn14", "53% foreign visitors"], [2017, 123000, "iq17"],
+[2018, 126000, "cn18", "record; visitors from 119 countries"], [2019, 105000, "nd19", "moved to July"], [2022, 122000, "cn22", "~70% local or Spanish"],
+[2023, 120000, "dl23"], [2024, 120000, "ara24", "154,000 incl. OFFSónar & Sónar Week"], [2025, 119000, "ara25", "161,000 incl. OFFSónar & Sónar Week; 30+ artists withdrew"]
+],
+attTotal: [[2024, 154000, "obs24", "incl. OFFSónar & Sónar Week"], [2025, 161000, "cn25", "incl. OFFSónar & Sónar Week"], [2026, 150000, "cn26", "new single-venue format; no Day/Night split published"]],
+price: [[2025, 210, "son25", "early tier; later €225"], [2026, 175, "son26", "single venue"]],
+impact: [[2015, 72, "cn15", "contribution to Catalan GDP as reported; who commissioned it is not stated"]],
+impactCap: "Catalonia, € millions. The only published figure found.",
+tourTitle: "Barcelona hotel travellers", tourCap: "Hotel guests in Barcelona city, millions (INE, via Colliers). Excludes holiday flats.",
+tourism: [[2019, 8.5, "col25"], [2020, 1.9, "col25"], [2021, 3.2, "col25"], [2022, 7.4, "col25"], [2023, 8.2, "col25"], [2024, 8.4, "col25"]],
+tourName: "Barcelona hotel travellers"
+}
 };
 CASES.coachella.attendance.push([2019, 250000, "wikic", "sold out at 125,000/weekend cap"], [2022, 250000, "wikic", "sold out at 125,000/weekend cap"]);
 CASES.coachella.attendance.sort((a, b) => a[0] - b[0]);
@@ -357,6 +425,7 @@ function chart(host, { series, x0, x1, yMax, yMin = 0, yFmt = fmt, unit = "", h 
 let current = "edc";
 function render() {
   const c = CASES[current];
+const cur = c.cur || "$";
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.case === current));
   document.getElementById("why").textContent = c.why;
   const s1 = css("--s1"), s2 = css("--s2"), s3 = css("--s3");
@@ -367,8 +436,8 @@ function render() {
   const t19 = t.find(r => r[0] === 2019), tLast = t[t.length - 1];
   document.getElementById("tiles").innerHTML = [
     ["Attendance " + aLast[0], fmt(aLast[1]), `${aFirst[0]}: ${fmt(aFirst[1])}`],
-    ["Lowest GA pass " + pLast[0], "$" + Math.round(pLast[1]), `${pFirst[0]}: $${pFirst[1]} (+${Math.round((pLast[1] / pFirst[1] - 1) * 100)}%)`],
-    ["Latest impact claim", "$" + fmt(im[im.length - 1][1]) + "M", `${im[im.length - 1][0]} · who paid for it: see table`],
+    [(c.priceLabel || "Lowest GA pass") + " " + pLast[0], cur + Math.round(pLast[1]), pLast === pFirst ? "" : `${pFirst[0]}: ${cur}${pFirst[1]} (${pLast[1] >= pFirst[1] ? "+" : ""}${Math.round((pLast[1] / pFirst[1] - 1) * 100)}%)`],
+    ["Latest impact claim", cur + fmt(im[im.length - 1][1]) + "M", `${im[im.length - 1][0]} · who paid for it: see table`],
     [c.tourName + " " + tLast[0], tLast[1].toFixed(1) + "M", t19 ? `${((tLast[1] / t19[1] - 1) * 100).toFixed(1)}% vs 2019` : ""]
   ].map(r => `<div class="card tile"><div class="k">${r[0]}</div><div class="v">${r[1]}</div><div class="d">${r[2]}</div></div>`).join("");
 
@@ -385,20 +454,20 @@ function render() {
   // attendance
   document.getElementById("attCap").textContent = c.attUnit + ". Missing years have no reliable public figure.";
   const yrs = a.map(r => r[0]);
-  chart(document.getElementById("cAtt"), { series: [{ name: "Attendance", color: s1, type: "bar", pts: a }], x0: 2011, x1: 2026, yMax: current === "edc" ? 600000 : 300000, yFmt: (v, full) => full ? fmt(v) : (v / 1000) + "k", xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+  chart(document.getElementById("cAtt"), { series: [{ name: "Attendance", color: s1, type: "bar", pts: a }], x0: 2011, x1: 2026, yMax: c.attMax || (current === "edc" ? 600000 : 300000), yFmt: (v, full) => full ? fmt(v) : (v / 1000) + "k", xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
 
   // price
-  document.getElementById("priceCap").textContent = "Lowest advertised 3-day general-admission tier, US$, nominal. Fee treatment varies (see table).";
-  chart(document.getElementById("cPrice"), { series: [{ name: "GA pass", color: s1, pts: p }], x0: 2011, x1: 2026, yMax: 800, unit: "", yFmt: (v, full) => "$" + (full ? (Math.round(v * 100) / 100) : Math.round(v)), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+  document.getElementById("priceCap").textContent = c.priceCap || "Lowest advertised 3-day general-admission tier, US$, nominal. Fee treatment varies (see table).";
+  chart(document.getElementById("cPrice"), { series: [{ name: "GA pass", color: s1, pts: p }], x0: 2011, x1: 2026, yMax: c.priceMax || 800, unit: "", yFmt: (v, full) => cur + (full ? (Math.round(v * 100) / 100) : Math.round(v)), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
 
   // tourism
   document.getElementById("tourTitle").textContent = c.tourTitle;
   document.getElementById("tourCap").textContent = c.tourCap;
-  chart(document.getElementById("cTour"), { series: [{ name: c.tourName, color: s2, pts: t }], x0: 2011, x1: 2026, yMax: current === "edc" ? 50 : 20, unit: "M", yFmt: v => (Math.round(v * 100) / 100).toString(), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+  chart(document.getElementById("cTour"), { series: [{ name: c.tourName, color: s2, pts: t }], x0: 2011, x1: 2026, yMax: c.tourMax || (current === "edc" ? 50 : 20), unit: "M", yFmt: v => (Math.round(v * 100) / 100).toString(), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
 
   // impact
   document.getElementById("impCap").textContent = c.impactCap;
-  chart(document.getElementById("cImp"), { series: [{ name: "Claimed impact", color: s1, type: "bar", pts: im }], x0: 2011, x1: 2026, yMax: 800, unit: "M", yFmt: (v, full) => "$" + fmt(v), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
+  chart(document.getElementById("cImp"), { series: [{ name: "Claimed impact", color: s1, type: "bar", pts: im }], x0: 2011, x1: 2026, yMax: c.impMax || 800, unit: "M", yFmt: (v, full) => cur + fmt(v), xTicks: [2011, 2014, 2017, 2020, 2023, 2026] });
 
   // industry + AI (case-independent)
   chart(document.getElementById("cInd"), { series: [{ name: "Electronic (IMS)", color: s3, pts: IMS }, { name: "Recorded (IFPI)", color: s1, pts: IFPI }], x0: 2016, x1: 2025, yMax: 40, unit: "B", yFmt: (v, full) => "$" + (Math.round(v * 10) / 10), xTicks: [2016, 2018, 2020, 2022, 2024] });
@@ -412,13 +481,14 @@ function render() {
 // ---------- table + csv ----------
 function rows() {
   const out = [];
-  for (const key of ["edc", "coachella"]) {
+  for (const key of Object.keys(CASES)) {
     const c = CASES[key];
     const add = (metric, unit, arr) => arr.forEach(r => out.push([c.name, r[0], metric, r[1], unit, r[3] || "", S[r[2]][0], S[r[2]][1]]));
     add("Attendance", "people", c.attendance);
-    add("Lowest GA 3-day pass", "USD", c.price);
+if (c.attTotal) add("Attendance incl. city-wide events", "people", c.attTotal);
+    add(c.priceLabel || "Lowest GA 3-day pass", c.cur === "€" ? "EUR" : "USD", c.price);
     if (c.gross) add("Box office gross", "USD millions", c.gross);
-    add("Claimed economic impact", "USD millions", c.impact);
+    add("Claimed economic impact", (c.cur === "€" ? "EUR" : "USD") + " millions", c.impact);
     add(c.tourName, "millions", c.tourism);
   }
   IMS.forEach(r => out.push(["Global", r[0], "Electronic music industry value (IMS, as first reported)", r[1], "USD billions", r[3] || "", S[r[2]][0], S[r[2]][1]]));
@@ -428,7 +498,7 @@ function rows() {
   return out;
 }
 function renderTable() {
-  const filt = rows().filter(r => r[0] === CASES[current].name || !["EDC Las Vegas", "Coachella"].includes(r[0]));
+  const filt = rows().filter(r => r[0] === CASES[current].name || !Object.values(CASES).map(k => k.name).includes(r[0]));
   document.getElementById("tbl").innerHTML = `<thead><tr><th>Case</th><th>Year</th><th>Metric</th><th>Value</th><th>Unit</th><th>Note</th><th>Source</th></tr></thead><tbody>` +
     filt.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${r[3] === "" ? "" : fmt(r[3])}</td><td>${esc(r[4])}</td><td class="flag">${esc(r[5])}</td><td><a href="${esc(r[7])}" target="_blank" rel="noopener">${esc(r[6])}</a></td></tr>`).join("") + "</tbody>";
 }
@@ -441,7 +511,7 @@ document.getElementById("csv").addEventListener("click", () => {
 });
 document.getElementById("srcs").innerHTML = Object.values(S).map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { current = b.dataset.case; try { history.replaceState(null, "", "#" + current); } catch (e) {} render(); }));
-if (location.hash === "#coachella") current = "coachella";
+if (CASES[location.hash.slice(1)]) current = location.hash.slice(1);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
 render();
